@@ -36,8 +36,8 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .hdr-logo span{color:var(--accent)}
 .hdr-right{display:flex;align-items:center;gap:8px}
 .hdr-score{background:var(--gold-dim);border:1px solid rgba(255,210,74,.28);border-radius:24px;padding:6px 13px;display:flex;align-items:center;gap:4px;cursor:pointer}
-.hdr-score-val{font-size:13px;font-weight:700;color:var(--gold)}
-.hdr-score-lbl{font-size:10px;color:rgba(255,210,74,.6)}
+.hdr-score-val{font-size:13px;font-weight:800;color:#B8860B}
+.hdr-score-lbl{font-size:10px;font-weight:700;color:#C79A2E}
 .hdr-menu{background:var(--bg1);border:1px solid var(--border);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .hdr-menu svg{width:18px;height:18px;stroke:var(--txt1);fill:none;stroke-width:2;stroke-linecap:round}
 
@@ -268,7 +268,7 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .outdoor .prox-action{border-color:var(--blue);color:var(--blue)}
 .indoor .prox-action{border-color:var(--accent);color:var(--accent)}
 .food .prox-action{border-color:var(--orange);color:var(--orange)}
-.drawer{position:absolute;left:0;right:0;bottom:0;z-index:25;background:rgba(7,8,9,.97);border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);transition:height .35s cubic-bezier(.2,.8,.4,1);height:112px;overflow:hidden;display:flex;flex-direction:column}
+.drawer{position:absolute;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.97);border-radius:22px 22px 0 0;border-top:1px solid var(--border);box-shadow:0 -6px 24px rgba(20,30,55,.1);backdrop-filter:blur(24px);transition:height .35s cubic-bezier(.2,.8,.4,1);height:112px;overflow:hidden;display:flex;flex-direction:column}
 
 .drawer-drag{padding:10px 0 4px;display:flex;justify-content:center;cursor:pointer;flex-shrink:0}
 .drawer-handle{width:36px;height:4px;background:var(--txt2);border-radius:2px;animation:hPulse 2.5s ease-in-out infinite}
@@ -277,7 +277,7 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .drawer-peek-title{font-size:13px;font-weight:700;color:var(--txt1);display:flex;align-items:center;gap:6px}
 .drawer-peek-title::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
 .drawer-count{font-size:13px;font-weight:700;color:var(--accent)}
-.drawer-list{overflow-y:auto;flex:1;padding:0 12px 14px}
+.drawer-list{overflow-y:auto;flex:1;padding:0 12px 80px}
 .dspot{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg1);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:8px;cursor:pointer;transition:.2s}
 .dspot.near{border-color:rgba(255,157,77,.3);background:rgba(255,157,77,.04)}
 .dspot-icon{width:42px;height:42px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;border:1px solid}
@@ -291,13 +291,13 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .dspot-pts{font-size:11px;font-weight:700}
 /* Leaflet markers */
 /* leaflet markers */
-.lf-mk{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;border:2.5px solid;cursor:pointer;transition:transform .18s}
+.lf-mk{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2.5px solid;cursor:pointer;transition:transform .18s;box-shadow:0 2px 8px rgba(20,30,55,.18)}
 .lf-mk:active{transform:scale(.88)}
-.lf-mk.outdoor{background:rgba(74,158,255,.15);border-color:#4A9EFF}
-.lf-mk.indoor{background:rgba(255,157,77,.12);border-color:#FF9D4D}
-.lf-mk.food{background:rgba(255,138,0,.15);border-color:#FF8A00}
-.lf-mk.near{box-shadow:0 0 0 6px rgba(255,157,77,.2)}
-.lf-mk.reward{background:radial-gradient(circle,rgba(255,210,74,.35),rgba(255,157,77,.2));border-color:var(--gold);font-size:22px;box-shadow:0 0 0 6px rgba(255,210,74,.25);animation:rewardPulse 1.8s ease-in-out infinite}
+.lf-mk.outdoor{background:#fff;border-color:#3D9BE0}
+.lf-mk.indoor{background:#fff;border-color:#FF8A3D}
+.lf-mk.food{background:#fff;border-color:#FB6E3B}
+.lf-mk.near{box-shadow:0 2px 10px rgba(20,30,55,.22),0 0 0 4px rgba(255,138,61,.22)}
+.lf-mk.reward{background:#fff;border-color:var(--gold);font-size:21px;box-shadow:0 2px 10px rgba(20,30,55,.22),0 0 0 4px rgba(245,166,35,.28);animation:rewardPulse 1.8s ease-in-out infinite}
 @keyframes rewardPulse{0%,100%{box-shadow:0 0 0 5px rgba(255,210,74,.22)}50%{box-shadow:0 0 0 11px rgba(255,210,74,.08)}}
 
 /* TOUR COMPLETION REWARD CARD */
@@ -351,17 +351,18 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .spot-sheet{position:absolute;bottom:0;left:0;right:0;z-index:55;background:var(--bg0);border-radius:32px 32px 0 0;border-top:1px solid var(--border2);display:none;flex-direction:column;height:94%;max-height:94%;overflow:hidden}
 .spot-sheet.show{display:flex;animation:shUp .4s cubic-bezier(.16,1,.3,1)}
 @keyframes shUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.ss-handle-row{padding:12px 0 4px;display:flex;justify-content:center;flex-shrink:0}
-.ss-handle{width:40px;height:5px;background:var(--txt3);border-radius:3px}
-.ss-img{position:relative;height:170px;margin:8px 16px 0;border-radius:24px;overflow:hidden;flex-shrink:0}
+.ss-handle-row{padding:12px 0 8px;display:flex;justify-content:center;flex-shrink:0;cursor:pointer}
+.ss-handle{width:44px;height:5px;background:var(--txt3);border-radius:3px;transition:background .15s}
+.ss-handle-row:active .ss-handle{background:var(--txt2)}
+.ss-img{position:relative;height:104px;margin:6px 14px 0;border-radius:16px;overflow:hidden;flex-shrink:0;transition:height .3s cubic-bezier(.16,1,.3,1)}
 .ss-img img{width:100%;height:100%;object-fit:cover}
 .ss-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,32,.95) 0%,rgba(14,19,32,.15) 55%,transparent 100%)}
 .ss-img-close{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(0,0,0,.6);border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;backdrop-filter:blur(8px)}
 .ss-img-close svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5}
-.ss-img-info{position:absolute;bottom:0;left:0;right:0;padding:18px}
+.ss-img-info{position:absolute;bottom:0;left:0;right:0;padding:12px 14px}
 .ss-badge{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:7px;display:inline-block;margin-bottom:6px}
-.ss-name{font-size:24px;font-weight:800;color:#fff;line-height:1.2}
-.ss-scroll{overflow-y:auto;flex:1;padding:20px 18px 16px;-webkit-overflow-scrolling:touch}
+.ss-name{font-size:20px;font-weight:800;color:#fff;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.ss-scroll{overflow-y:auto;flex:1;padding:14px 16px 10px;-webkit-overflow-scrolling:touch;min-height:0}
 
 /* ── FOR YOU recommendation cards ── */
 #foryou-sec{margin-bottom:24px}
@@ -430,12 +431,12 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .arr-go{flex-shrink:0;border:none;border-radius:11px;padding:9px 16px;font-size:13px;font-weight:800;color:#000;cursor:pointer;font-family:inherit}
 .arr-go:active{transform:scale(.95)}
 .arr-x{flex-shrink:0;background:none;border:none;color:var(--txt3);font-size:20px;cursor:pointer;line-height:1;padding:0 2px}
-.ss-stats{display:flex;gap:10px;margin-bottom:18px}
+.ss-stats{display:flex;gap:8px;margin-bottom:12px}
 .ss-stat{flex:1;background:var(--bg1);border:1px solid var(--border);border-radius:var(--rs);padding:12px;text-align:center}
 .ss-stat-v{font-size:16px;font-weight:700;color:var(--txt1);margin-bottom:3px}
 .ss-stat-l{font-size:9px;color:var(--txt3);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.ss-desc{font-size:14px;color:var(--txt2);line-height:1.65;margin-bottom:20px}
-.ss-audio{display:flex;align-items:center;gap:13px;padding:13px 15px;background:var(--bg1);border:1px solid var(--border);border-radius:16px;margin-bottom:20px}
+.ss-desc{font-size:13.5px;color:var(--txt2);line-height:1.6;margin-bottom:14px}
+.ss-audio{display:flex;align-items:center;gap:11px;padding:10px 13px;background:var(--bg1);border:1px solid var(--border);border-radius:14px;margin-bottom:12px}
 .ss-audio.playing{border-color:rgba(255,157,77,.4);background:var(--accent-dim)}
 .ss-audio-btn{flex-shrink:0;width:42px;height:42px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .ss-audio-btn:active{transform:scale(.9)}
@@ -457,7 +458,7 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .ss-audio.playing .ss-audio-wave span:nth-child(10){animation-delay:.9s}
 @keyframes ssWave{0%,100%{height:5px}50%{height:16px}}
 /* ── Blue Badge credibility elements ── */
-.ss-hook{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(135deg,rgba(255,157,77,.1),rgba(74,158,255,.05));border:1px solid rgba(255,157,77,.2);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13.5px;font-weight:600;color:var(--txt1);line-height:1.5}
+.ss-hook{display:flex;gap:8px;align-items:flex-start;background:linear-gradient(135deg,rgba(255,157,77,.1),rgba(74,158,255,.05));border:1px solid rgba(255,157,77,.2);border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--txt1);line-height:1.45}
 .ss-hook-ic{font-size:16px;flex-shrink:0;line-height:1.3}
 .ss-source{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 20px;font-size:11px}
 .ss-verified{display:inline-flex;align-items:center;gap:3px;background:var(--green-dim);color:var(--green);font-weight:700;padding:3px 9px;border-radius:8px;letter-spacing:.02em;flex-shrink:0}
@@ -476,26 +477,32 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .fmi-badge{font-size:9px;font-weight:700;background:var(--orange-dim);color:var(--orange);padding:3px 7px;border-radius:6px;margin-top:3px;display:inline-block}
 
 /* Trigger box */
-.trig-box{border-radius:var(--rs);padding:16px;display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.trig-box{border-radius:14px;padding:11px 13px;display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}
+.trig-details{margin-bottom:12px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg1)}
+.trig-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 13px;font-size:12.5px;font-weight:700;color:var(--txt2);user-select:none}
+.trig-summary::-webkit-details-marker{display:none}
+.trig-summary .trig-chev{margin-left:auto;color:var(--txt3);font-size:16px;transition:transform .25s}
+.trig-details[open] .trig-summary .trig-chev{transform:rotate(90deg)}
+.trig-details .trig-box{margin:0 8px 8px}
 .trig-box.gps{background:var(--blue-dim);border:1px solid rgba(74,158,255,.22)}
 .trig-box.cam{background:var(--accent-dim);border:1px solid rgba(255,157,77,.2)}
 .trig-box.food-t{background:var(--orange-dim);border:1px solid rgba(255,138,0,.22)}
 .trig-box.touch{background:var(--purple-dim);border:1px solid rgba(181,123,255,.22)}
 .trig-box.scan{background:var(--accent-dim);border:1px solid rgba(255,157,77,.2)}
 .trig-alt{font-size:11px;color:var(--txt3);font-weight:600;margin-top:7px;padding-top:7px;border-top:1px dashed var(--border2)}
-.trig-icon{font-size:22px;flex-shrink:0}
+.trig-icon{font-size:18px;flex-shrink:0}
 .trig-body{flex:1}
-.trig-title{font-size:13px;font-weight:700;margin-bottom:5px}
+.trig-title{font-size:12.5px;font-weight:700;margin-bottom:3px}
 .gps .trig-title{color:var(--blue)}.cam .trig-title{color:var(--accent2)}.food-t .trig-title{color:var(--orange)}.touch .trig-title{color:var(--purple)}
-.trig-desc{font-size:12px;color:var(--txt2);line-height:1.55}
-.ss-ctas{padding:16px 18px 32px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);background:var(--bg0)}
-.ss-reward-preview{display:flex;align-items:center;gap:12px;padding:13px 15px;background:linear-gradient(135deg,var(--gold-dim),var(--accent-dim));border:1px solid rgba(255,210,74,.28);border-radius:16px}
-.ss-rp-ico{font-size:24px;flex-shrink:0}
+.trig-desc{font-size:11.5px;color:var(--txt2);line-height:1.5}
+.ss-ctas{padding:10px 16px calc(14px + env(safe-area-inset-bottom));flex-shrink:0;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);background:var(--bg0);box-shadow:0 -6px 20px rgba(20,30,55,.06)}
+.ss-reward-preview{display:flex;align-items:center;gap:9px;padding:8px 12px;background:linear-gradient(135deg,var(--gold-dim),var(--accent-dim));border:1px solid rgba(255,210,74,.28);border-radius:12px}
+.ss-rp-ico{font-size:18px;flex-shrink:0}
 .ss-rp-body{flex:1;min-width:0}
-.ss-rp-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.ss-rp-text{font-size:13px;font-weight:700;color:var(--txt1);line-height:1.35;margin-top:2px}
-.ss-rp-pts{font-size:16px;font-weight:800;color:var(--accent);flex-shrink:0}
-.btn-primary{width:100%;background:var(--accent);border:none;border-radius:var(--rs);padding:16px;font-size:15px;font-weight:800;color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 20px rgba(255,157,77,.25);transition:.2s}
+.ss-rp-label{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);display:none}
+.ss-rp-text{font-size:12px;font-weight:700;color:var(--txt1);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ss-rp-pts{font-size:14px;font-weight:800;color:var(--accent);flex-shrink:0}
+.btn-primary{width:100%;background:var(--accent);border:none;border-radius:var(--rs);padding:13px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px rgba(255,138,61,.3);transition:.2s}
 .btn-primary:active{opacity:.85;transform:scale(.98)}
 .btn-secondary{width:100%;background:transparent;border:1px solid var(--border2);border-radius:var(--rs);padding:14px;font-size:14px;font-weight:600;color:var(--txt2);cursor:pointer;transition:.2s}
 .btn-secondary:active{background:var(--bg2)}
@@ -1058,6 +1065,26 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .gcp-mini .lost{font-size:11px;color:var(--accent2);flex-shrink:0;border:1px solid var(--accent);border-radius:20px;padding:4px 9px;font-weight:700}
 .gcp-mini .chev{color:var(--txt3);font-size:18px;flex-shrink:0}
 
+
+/* ── spot-sheet: keep how-to-play hidden, show audio intro, fixed tall sheet ── */
+#ss-trig-details{display:none!important}
+.ss-desc{font-size:13.5px;line-height:1.6;margin-bottom:14px}
+.ss-stats{margin-bottom:14px}
+/* scroll area takes remaining space and shrinks (min-height:0) so CTAs never get pushed off-screen */
+.ss-scroll{padding:14px 16px 10px;flex:1 1 auto;min-height:0;overflow-y:auto}
+.ss-reward-preview{padding:8px 12px}
+/* CTAs pinned at the bottom of the sheet, always visible */
+.ss-ctas{flex:0 0 auto}
+/* fixed generous height so the sheet always opens fully (never looks half-open),
+   sitting just above the 68px tab bar so the bottom CTA stays visible */
+.spot-sheet{height:calc(100% - 84px)!important;max-height:calc(100% - 84px)!important;bottom:68px!important;border-radius:24px 24px 0 0}
+
+
+/* audio intro dismiss button + hidden state */
+.ss-audio-dismiss{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:none;background:var(--bg2);color:var(--txt3);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.ss-audio-dismiss:active{transform:scale(.9)}
+.ss-audio-dismiss.off{background:var(--accent-dim);color:var(--accent2)}
+
 </style>
 </head>
 <body>
@@ -1179,9 +1206,9 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
       </div>
       <div class="cat-row" id="home-cats" style="margin-bottom:12px">
         <div class="cat-pill on" onclick="filterHome(this,'all')" data-i18n="cat_all">All</div>
-        <div class="cat-pill" onclick="filterHome(this,'outdoor')"><span class="cat-dot" style="background:var(--blue)"></span><span data-i18n="cat_outdoor">Outdoor</span></div>
-        <div class="cat-pill" onclick="filterHome(this,'indoor')"><span class="cat-dot" style="background:var(--accent)"></span><span data-i18n="cat_indoor">Indoor</span></div>
-        <div class="cat-pill" onclick="filterHome(this,'food')"><span class="cat-dot" style="background:var(--orange)"></span><span data-i18n="cat_food">Food</span></div>
+        <div class="cat-pill" onclick="filterHome(this,'photo')">📸 <span data-i18n="cat_photo">Photo</span></div>
+        <div class="cat-pill" onclick="filterHome(this,'food')">🍜 <span data-i18n="cat_food">Food</span></div>
+        <div class="cat-pill" onclick="filterHome(this,'quest')">🧩 <span data-i18n="cat_quest">Quest</span></div>
       </div>
       <div class="spot-list" id="home-list"></div>
     </div>
@@ -1196,9 +1223,9 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
       <div class="map-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg><span class="map-search-txt" data-i18n="map_search">Search spots in Seoul...</span></div>
       <div class="map-cats" id="map-cats">
         <div class="map-cat on" onclick="filterMap(this,'all')" data-i18n="cat_all">All</div>
-        <div class="map-cat" onclick="filterMap(this,'outdoor')"><span style="color:var(--blue);margin-right:3px">●</span><span data-i18n="cat_outdoor">Outdoor</span></div>
-        <div class="map-cat" onclick="filterMap(this,'indoor')"><span style="color:var(--accent);margin-right:3px">●</span><span data-i18n="cat_indoor">Indoor</span></div>
-        <div class="map-cat" onclick="filterMap(this,'food')"><span style="color:var(--orange);margin-right:3px">●</span><span data-i18n="cat_food">Food</span></div>
+        <div class="map-cat" onclick="filterMap(this,'photo')">📸 <span data-i18n="cat_photo">Photo</span></div>
+        <div class="map-cat" onclick="filterMap(this,'food')">🍜 <span data-i18n="cat_food">Food</span></div>
+        <div class="map-cat" onclick="filterMap(this,'quest')">🧩 <span data-i18n="cat_quest">Quest</span></div>
       </div>
       <div class="map-prog-bar" id="map-prog-bar" style="display:none">
         <span class="map-prog-dot"></span>
@@ -1216,22 +1243,13 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
     <div class="map-right" id="map-right" style="bottom:128px">
       <div class="map-ctrl locate" onclick="recenter()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/></svg></div>
     </div>
-    <!-- GPS sim panel hidden by default, toggle via dev -->
-    <div class="sim-panel" id="sim-panel" style="bottom:128px;display:none">
-      <div class="sim-lbl">GPS SIM</div>
-      <div class="sim-btn" onclick="triggerProx('outdoor')">📍 Outdoor</div>
-      <div class="sim-btn" onclick="triggerProx('indoor')">📸 Indoor</div>
-      <div class="sim-btn" onclick="triggerProx('food')">🍜 Food</div>
-    </div>
-    <!-- Dev toggle button - placed above map-right controls -->
-    <button onclick="toggleSimPanel()" id="sim-toggle-btn" style="position:absolute;right:14px;bottom:236px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.86);border:1px solid var(--border2);color:var(--txt3);font-size:13px;cursor:pointer;z-index:26;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)">🛰</button>
     <div class="drawer" id="drawer">
       <div class="drawer-drag" onclick="toggleDrawer()"><div class="drawer-handle"></div></div>
       <div class="drawer-peek-row"><div class="drawer-peek-title" id="drawer-peek-title">Nearby Spots</div><div style="display:flex;align-items:center;gap:8px"><div class="drawer-count" id="drawer-count">29</div><div style="font-size:11px;color:var(--txt2);cursor:pointer" id="expand-hint">↑ Expand</div></div></div>
       <div class="drawer-list" id="drawer-list"></div>
     </div>
     <div class="spot-sheet" id="spot-sheet">
-      <div class="ss-handle-row"><div class="ss-handle"></div></div>
+      <div class="ss-handle-row" onclick="closeSpot()" role="button" aria-label="close" title="닫기"><div class="ss-handle"></div></div>
       <div class="ss-img"><img id="ss-img" src="" alt=""><div class="ss-img-overlay"></div><button class="ss-img-close" onclick="closeSpot()"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><div class="ss-img-info"><div class="ss-badge" id="ss-type-badge">야외</div><div class="ss-name" id="ss-name">—</div></div></div>
       <div class="ss-scroll" id="ss-scroll-body">
         <div class="ss-stats"><div class="ss-stat"><div class="ss-stat-v" id="ss-dist">—</div><div class="ss-stat-l" data-i18n="ss_distance">Distance</div></div><div class="ss-stat"><div class="ss-stat-v" id="ss-time">—</div><div class="ss-stat-l" data-i18n="ss_playtime">Playtime</div></div><div class="ss-stat"><div class="ss-stat-v" id="ss-pts">—</div><div class="ss-stat-l" data-i18n="ss_points">Points</div></div></div>
@@ -1246,9 +1264,13 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
             <div class="ss-audio-title" id="ss-audio-title" data-i18n="audio_intro_title">Audio intro</div>
             <div class="ss-audio-wave" id="ss-audio-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           </div>
+          <button class="ss-audio-dismiss" id="ss-audio-dismiss" onclick="dismissIntroAudio(event)" aria-label="hide audio" title="Hide audio intro">✕</button>
         </div>
         <div id="ss-food-menu"></div>
-        <div class="trig-box" id="ss-trig"><div class="trig-icon" id="ss-trig-icon">📍</div><div class="trig-body"><div class="trig-title" id="ss-trig-title">GPS 자동 감지</div><div class="trig-desc" id="ss-trig-desc">—</div><div class="trig-alt" id="ss-trig-alt"></div></div></div>
+        <details class="trig-details" id="ss-trig-details">
+          <summary class="trig-summary"><span id="ss-trig-sum-ic">📍</span><span id="ss-trig-sum-label" data-i18n="how_to_play">How to play this quest</span><span class="trig-chev">›</span></summary>
+          <div class="trig-box" id="ss-trig"><div class="trig-icon" id="ss-trig-icon">📍</div><div class="trig-body"><div class="trig-title" id="ss-trig-title">GPS 자동 감지</div><div class="trig-desc" id="ss-trig-desc">—</div><div class="trig-alt" id="ss-trig-alt"></div></div></div>
+        </details>
       </div>
       <div class="ss-ctas">
         <div class="ss-reward-preview" id="ss-reward-preview">
@@ -1260,7 +1282,6 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
           <div class="ss-rp-pts" id="ss-rp-pts">+0</div>
         </div>
         <button class="btn-primary" id="ss-cta" onclick="goFromSpot()">⚡ Start</button>
-        <button class="btn-secondary" onclick="closeSpot()" data-i18n="back_to_list">← Back to list</button>
       </div>
     </div>
   </div>
@@ -1275,18 +1296,7 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
   <div class="tour-prog-list" id="tour-prog-list"></div>
 </div>
 
-<!-- AR OVERLAY -->
-<div class="ar-overlay" id="ar-overlay">
-  <div class="ar-cam-bg" id="ar-cam-bg"></div>
-  <div class="ar-grid"></div>
-  <div class="ar-top"><div class="ar-badge"><div class="ar-live"></div>Gemini Vision · Active</div><button class="ar-x" onclick="closeAR()"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
-  <div class="ar-finder"><div class="arc tl"></div><div class="arc tr"></div><div class="arc bl"></div><div class="arc br"></div><div class="ar-sweep" id="ar-sweep"></div></div>
-  <div class="ar-hint"><div class="ar-hint-pill" id="ar-hint-txt" data-i18n="ar_point_landmark">Point camera at a landmark or exhibit</div></div>
-  <div class="ar-obj" id="ar-obj"><div class="ar-obj-lbl"><div class="ar-obj-name" id="ar-obj-name">—</div><div class="ar-obj-era" id="ar-obj-era">—</div></div><div class="ar-obj-emoji" id="ar-obj-emoji">🏛</div></div>
-  <div class="ar-result" id="ar-result"><div class="ar-card"><div class="ar-card-hdr"><div class="ar-card-ico" id="ar-r-ico">🏛</div><div><div class="ar-card-type" id="ar-r-type">✨ 인식됨</div><div class="ar-card-name" id="ar-r-name">—</div></div></div><div class="ar-card-desc" id="ar-r-desc">—</div><button class="btn-primary" id="ar-r-btn" onclick="goQuestAR()">⚡ Start Quest</button></div></div>
-  <button class="ar-sim-btn" id="ar-sim-btn" onclick="simAR()"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>📸 AR Simulation</button>
-  <button class="ar-skip-btn" id="ar-skip-btn" onclick="skipARToQuest()" data-i18n="ar_skip">Can't find it? Start quest manually →</button>
-</div>
+<!-- AR overlay removed: camera-scan missions deprecated -->
 
 <!-- QUEST OVERLAY -->
 <div class="quest-overlay" id="quest-overlay">
@@ -1909,10 +1919,10 @@ function rebuildMapMarkers(){
       spotMarkers[s.id]=rmk;
       return;
     }
-    const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat}${s.near?' near':''}">${s.emoji}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
+    const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat}${s.near?' near':''}">${s.emoji}</div>`,iconSize:[40,40],iconAnchor:[20,20]});
     const mk=L.marker([s.lat,s.lng],{icon}).addTo(map);
     const borderCol=s.cat==='indoor'?'var(--accent2)':s.cat==='food'?'var(--orange)':'var(--blue)';
-    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${koData(s.name)}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">${s.trigger==='cam'?'📸 '+t('ar_scan_arrow'):'⚡ '+t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
+    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${koData(s.name)}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">⚡ ${t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
     spotMarkers[s.id]=mk;
   });
   try{map.setView(c.center,c.zoom,{animate:true});}catch(e){}
@@ -2366,7 +2376,7 @@ function getMissionTag(s){
 function filterHome(el,cat){
   document.querySelectorAll('#home-cats .cat-pill').forEach(p=>p.classList.remove('on'));
   el.classList.add('on');
-  buildHomeList(cat==='all'?SPOTS:SPOTS.filter(s=>s.cat===cat));
+  buildHomeList(cat==='all'?SPOTS:SPOTS.filter(s=>spotCat(s)===cat));
 }
 
 /* ════════════════════════════════════════════
@@ -2503,10 +2513,10 @@ function initMap(){
   L.marker([37.5796,126.9780],{icon:uIcon,zIndexOffset:1000}).addTo(map);
   // SPOTS 마커
   SPOTS.forEach(s=>{
-    const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat}${s.near?' near':''}">${s.emoji}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
+    const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat}${s.near?' near':''}">${s.emoji}</div>`,iconSize:[40,40],iconAnchor:[20,20]});
     const mk=L.marker([s.lat,s.lng],{icon}).addTo(map);
     const borderCol=s.cat==='indoor'?'var(--accent2)':s.cat==='food'?'var(--orange)':'var(--blue)';
-    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${koData(s.name)}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">${s.trigger==='cam'?'📸 '+t('ar_scan_arrow'):'⚡ '+t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
+    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${koData(s.name)}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">⚡ ${t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
     spotMarkers[s.id]=mk;
   });
   // Apply current filter (all spots by default, or only the active program's spots)
@@ -2542,6 +2552,15 @@ function getProgramSpotList(tp){
   }
   return SPOTS.slice();
 }
+// Classify a spot into the new category scheme: photo / food / quest.
+function spotCat(s){
+  if(!s)return 'quest';
+  if(s.isFood||s.cat==='food')return 'food';
+  var qt=(s.quest&&s.quest.type)||'';
+  if(qt==='photo'||s.cat==='outdoor')return 'photo';
+  return 'quest';
+}
+var mapCatFilter='all';
 function applyMapFilter(){
   if(!map)return;
   const progSpots=activeProgram?getProgramSpotList(activeProgram):null;
@@ -2550,8 +2569,13 @@ function applyMapFilter(){
   const rewardIds=new Set(SPOTS.filter(s=>s.reward).map(s=>String(s.id)));
   Object.keys(spotMarkers).forEach(id=>{
     const mk=spotMarkers[id];
+    const spotObj=SPOTS.find(s=>String(s.id)===String(id));
     // reward spots (e.g. Bersi Village) always show, regardless of active tour filter
-    const show=rewardIds.has(String(id))||!realIds||realIds.has(Number(id));
+    let show=rewardIds.has(String(id))||!realIds||realIds.has(Number(id));
+    // category filter: hide markers that don't match the selected category
+    if(show&&mapCatFilter!=='all'&&spotObj&&!rewardIds.has(String(id))){
+      show=(spotCat(spotObj)===mapCatFilter);
+    }
     if(show){if(!map.hasLayer(mk))mk.addTo(map);}
     else{if(map.hasLayer(mk))map.removeLayer(mk);}
   });
@@ -2561,7 +2585,7 @@ function applyMapFilter(){
   if(activeProgram&&progSpots){
     // draw synthetic markers for stops that have no matching SPOT marker
     progSpots.filter(s=>s.synthetic&&s.lat&&s.lng).forEach(s=>{
-      const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat||'outdoor'}">${s.emoji||'📍'}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
+      const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat||'outdoor'}">${s.emoji||'📍'}</div>`,iconSize:[40,40],iconAnchor:[20,20]});
       const mk=L.marker([s.lat,s.lng],{icon}).addTo(map);
       mk.bindPopup(`<div style="padding:14px"><div style="font-size:15px;font-weight:700;color:#fff">${koData(s.name)}</div></div>`,{maxWidth:220,className:'lf-popup'});
       programLayers.push(mk);
@@ -2585,20 +2609,23 @@ function toggleDrawer(){
   document.getElementById('expand-hint').textContent=drawerOpen?'↓ Pull to close':'↑ Pull to expand';
   const offset=drawerOpen?(Math.round(wh*0.55)+10)+'px':'128px';
   document.getElementById('map-right').style.bottom=offset;
-  document.getElementById('sim-panel').style.bottom=offset;
+  var _sp=document.getElementById('sim-panel');if(_sp)_sp.style.bottom=offset;
 }
 function filterMap(el,cat){
   document.querySelectorAll('.map-cat').forEach(c=>c.classList.remove('on'));
   el.classList.add('on');
+  mapCatFilter=cat;
+  applyMapFilter(); // re-filter the map markers by category
   const base=activeProgram?getProgramSpotList(activeProgram):SPOTS;
-  buildDrawerList(cat==='all'?base:base.filter(s=>s.cat===cat));
+  buildDrawerList(cat==='all'?base:base.filter(s=>spotCat(s)===cat));
 }
 
 /* Rebuild the drawer ("spot list") + banner for the current map context. */
 function refreshMapSpots(){
   const spots=activeProgram?getProgramSpotList(activeProgram):SPOTS;
   buildDrawerList(spots);
-  // reset category pills to "All" so the list isn't confusingly pre-filtered
+  // reset category pills + filter to "All"
+  mapCatFilter='all';
   document.querySelectorAll('.map-cat').forEach((c,i)=>c.classList.toggle('on',i===0));
   updateProgramBanner();
   const title=document.getElementById('drawer-peek-title');
@@ -2649,7 +2676,21 @@ function openSpotDetail(id){
   document.getElementById('ss-dist').textContent=distLabel(s.dist);
   document.getElementById('ss-pts').textContent='+'+s.pts;
   document.getElementById('ss-time').textContent=spotMins(s)+' '+t('min_unit');
-  document.getElementById('ss-desc').textContent=s.desc;
+  const localizedDesc=koData(s.desc)||s.desc||'';
+  document.getElementById('ss-desc').textContent=localizedDesc;
+  // Auto-size the hero image by description length: short desc → taller image,
+  // long desc → shorter image. Capped between MIN and MAX for UI balance.
+  (function(){
+    var img=document.getElementById('ss-img-wrap')||document.querySelector('#spot-sheet .ss-img');
+    if(img){
+      var len=(localizedDesc||'').length;
+      // map length [40 .. 220] → height [MAX .. MIN]
+      var MAXH=170, MINH=92;
+      var t=Math.max(0,Math.min(1,(len-40)/(220-40)));
+      var hgt=Math.round(MAXH-(MAXH-MINH)*t);
+      img.style.height=hgt+'px';
+    }
+  })();
   // Blue Badge-style curiosity hook + verified-source credibility line
   const descEl=document.getElementById('ss-desc');
   let hookEl=document.getElementById('ss-hook');
@@ -2675,12 +2716,15 @@ function openSpotDetail(id){
     document.getElementById('ss-trig-desc').textContent=t('food_auto');
     if(altEl)altEl.textContent='';
   }else{
-    // Inbound trigger model: arrive → AR-find the geo-registered marker. Manual fallback lives on the AR screen.
+    // Arrive → on-site quest (AR camera-scan removed). Show how this spot's quest plays.
     tb2.className='trig-box scan';
-    document.getElementById('ss-trig-icon').textContent='📡';
-    document.getElementById('ss-trig-title').textContent=t('trig_primary_title');
+    var qt=(s.quest&&s.quest.type)||'quiz';
+    var qIco=qt==='photo'?'📸':qt==='shake'?'📳':qt==='touch'?'👆':'🧩';
+    document.getElementById('ss-trig-icon').textContent=qIco;
+    document.getElementById('ss-trig-title').textContent=t('mission')+': '+getMissionLabel(s);
     document.getElementById('ss-trig-title').style.color='var(--accent)';
-    document.getElementById('ss-trig-desc').textContent=t('trig_primary_desc');
+    var qDesc=qt==='photo'?t('how_photo'):qt==='shake'?t('how_shake'):qt==='touch'?t('how_touch'):t('how_quiz');
+    document.getElementById('ss-trig-desc').textContent=qDesc;
     if(altEl)altEl.textContent='';
   }
   // Audio bar & AI questions — derived from the actual spot (no hard-coded mismatched content)
@@ -2689,17 +2733,19 @@ function openSpotDetail(id){
   const rpText=document.getElementById('ss-rp-text');
   const rpPts=document.getElementById('ss-rp-pts');
   const reward=(s.quest&&s.quest.reward)?s.quest.reward:t('reward_badge_generic');
-  if(rpText)rpText.textContent=reward;
+  if(rpText)rpText.textContent=koData(reward);
   if(rpPts)rpPts.textContent='+'+(s.pts||(s.quest&&s.quest.pts)||0);
   const cta=document.getElementById('ss-cta');
   cta.textContent=s.isFood?s.cta:('⚡ '+t('start_quest_cta'));cta.className='btn-primary';
   document.getElementById('spot-sheet').classList.add('show');
+  // reflect autoplay preference on the audio bar (bar stays visible either way)
+  try{updateAutoplayUI();}catch(e){}
   const drawerEl=document.getElementById('drawer');
   if(drawerEl)drawerEl.style.display='none';
   if(map){try{map.panTo([s.lat,s.lng],{animate:true,duration:.5});}catch(e){}}
   // Auto-play a short audio intro (spot summary + quest guidance). Reward spots skip it.
   if(s.reward){const box=document.getElementById('ss-audio-intro');if(box)box.style.display='none';}
-  else{setTimeout(()=>{if(currentSpot&&currentSpot.id===s.id)speakIntro(s);},450);}
+  else if(!autoplayOff){setTimeout(()=>{if(currentSpot&&currentSpot.id===s.id)speakIntro(s,true);},450);}
 }
 function closeSpot(){
   stopIntroAudio();
@@ -2711,8 +2757,8 @@ function closeSpot(){
 function goFromSpot(){
   if(!currentSpot)return;
   const s=currentSpot;closeSpot();
-  // Inbound model: every non-food spot starts with AR marker hunt; manual fallback lives inside the AR screen.
-  if(s.isFood)openQuest(s);else openAR(s);
+  // AR camera-scan removed: every spot goes straight to its on-site quest.
+  openQuest(s);
 }
 
 /* ════════════════════════════════════════════
@@ -2792,7 +2838,8 @@ function stopIntroAudio(){
   if(ttsSupported()){try{window.speechSynthesis.cancel();}catch(e){}}
   setIntroUI(false);
 }
-function speakIntro(s){
+function speakIntro(s,isAuto){
+  if(isAuto&&autoplayOff)return; // auto-play suppressed; manual play still works
   if(!ttsSupported()){const box=document.getElementById('ss-audio-intro');if(box)box.style.display='none';return;}
   stopIntroAudio();
   introSpot=s;
@@ -2814,6 +2861,26 @@ function toggleIntroAudio(){
   if(introPlaying){stopIntroAudio();return;}
   if(introSpot){speakIntro(introSpot);} 
   else if(currentSpot){speakIntro(currentSpot);}
+}
+// Autoplay preference: when on, the intro speaks automatically on each spot.
+// The X button toggles THIS off (stops current playback) but keeps the audio bar
+// visible so the user can still play manually. Tapping again re-enables autoplay.
+var autoplayOff=false;
+function dismissIntroAudio(ev){
+  if(ev){ev.stopPropagation();}
+  autoplayOff=!autoplayOff;
+  if(autoplayOff)stopIntroAudio();
+  updateAutoplayUI();
+}
+function updateAutoplayUI(){
+  var btn=document.getElementById('ss-audio-dismiss');
+  var title=document.getElementById('ss-audio-title');
+  if(btn){
+    btn.textContent=autoplayOff?'↻':'✕';
+    btn.title=autoplayOff?(currentLang==='KO'?'자동재생 켜기':'Turn autoplay on'):(currentLang==='KO'?'자동재생 끄기':'Turn autoplay off');
+    btn.classList.toggle('off',autoplayOff);
+  }
+  if(title&&autoplayOff&&!introPlaying){title.textContent=(currentLang==='KO'?'자동재생 꺼짐 · 탭하면 재생':'Autoplay off · tap ▶ to play');}
 }
 // Proximity chime — short two-note ping via WebAudio (no asset needed).
 let _audioCtx=null;
@@ -2856,52 +2923,12 @@ function proxGo(){document.getElementById('prox-banner').classList.remove('show'
 /* ════════════════════════════════════════════
    AR
 ════════════════════════════════════════════ */
-function openAR(spot){
-  const s=spot||SPOTS[1];
-  arSpot=s;
-  document.getElementById('ar-cam-bg').style.backgroundImage=`url(${s.img.replace('400/300','400/844')})`;
-  document.getElementById('ar-sweep').style.display='block';
-  document.getElementById('ar-hint-txt').textContent=t('ar_point_landmark');
-  document.getElementById('ar-obj').classList.remove('show');
-  document.getElementById('ar-result').classList.remove('show');
-  document.getElementById('ar-sim-btn').style.display='flex';
-  arIdx=SPOTS.findIndex(sp=>sp.id===s.id);
-  // Manual fallback starts hidden, fades in after a few seconds so AR stays the primary path.
-  const skip=document.getElementById('ar-skip-btn');
-  if(skip){skip.classList.remove('show');clearTimeout(window._arSkipT);window._arSkipT=setTimeout(()=>skip.classList.add('show'),4000);}
-  document.getElementById('ar-overlay').classList.add('show');
-}
-function closeAR(){
-  clearTimeout(window._arSkipT);
-  document.getElementById('ar-overlay').classList.remove('show');
-}
-function simAR(){
-  const s=SPOTS[arIdx%SPOTS.length];
-  document.getElementById('ar-hint-txt').textContent=t('ar_analyzing');
-  document.getElementById('ar-sim-btn').style.display='none';
-  setTimeout(()=>{
-    document.getElementById('ar-sweep').style.display='none';
-    document.getElementById('ar-hint-txt').textContent=t('ar_recognized');
-    document.getElementById('ar-obj-name').textContent=s.name;
-    document.getElementById('ar-obj-era').textContent=s.quest?.loc||s.cat;
-    document.getElementById('ar-obj-emoji').textContent=s.emoji;
-    document.getElementById('ar-obj').classList.add('show');
-    setTimeout(()=>{
-      document.getElementById('ar-r-ico').textContent=s.emoji;
-      document.getElementById('ar-r-type').textContent='✨ Recognized · '+getMissionLabel(s);
-      document.getElementById('ar-r-name').textContent=s.name;
-      document.getElementById('ar-r-desc').textContent=s.desc;
-      document.getElementById('ar-r-btn').textContent=`⚡ Start Quest · +${s.pts} pts`;
-      document.getElementById('ar-result').classList.add('show');
-      const sk=document.getElementById('ar-skip-btn');if(sk)sk.classList.remove('show');
-      clearTimeout(window._arSkipT);
-    },500);
-    arIdx++;
-  },1700);
-}
-function goQuestAR(){const s=arSpot||SPOTS[(arIdx-1+SPOTS.length)%SPOTS.length];closeAR();openQuest(s);}
-// Manual fallback from the AR screen — skip marker hunt, go straight to the quest.
-function skipARToQuest(){const s=arSpot||SPOTS[arIdx%SPOTS.length];closeAR();openQuest(s);}
+/* AR camera-scan removed. These stubs route any legacy call straight to the on-site quest. */
+function openAR(spot){var s=spot||currentSpot;if(s)openQuest(s);}
+function closeAR(){var o=document.getElementById('ar-overlay');if(o)o.classList.remove('show');}
+function simAR(){}
+function goQuestAR(){var s=arSpot||currentSpot;if(s){openQuest(s);}}
+function skipARToQuest(){var s=arSpot||currentSpot;if(s){openQuest(s);}}
 
 /* ════════════════════════════════════════════
    QUEST — multi-type
@@ -3583,7 +3610,7 @@ const I18N={
     rank_title:'Leaderboard 🏆',rank_sub:'Live · {city} Explorer · Updated every 5 min',
     rewards_title:'My Wallet 🎁',rewards_sub:'Coupons · Art Notes · Explorer Rewards',earned_coupons:'Earned Coupons',
     creator_title:'Creator Studio 🎬',creator_sub:'Build your guide · Earn 40% commission',creator_tab_guide:'My Guide',creator_tab_add:'Add Spot',creator_tab_earn:'Earnings',
-    ss_distance:'Distance',ss_points:'Points',ss_playtime:'Playtime',ss_visitors:'Visitors',back_to_list:'← Back to list',
+    ss_distance:'Distance',ss_points:'Points',ss_playtime:'Playtime',ss_visitors:'Visitors',back_to_list:'← Back to list',how_to_play:'How to play this quest',
     kids_tag:'🌟 Kids Zone · Ages 5–15',kids_title:'{city} Quest<br>for Young Explorers!',
     visitors_today:'visiting today',spots_count:' spots',view:'View',view_route:'View Route',
     signature_menu:'Signature Menu',mission:'Mission',mission_type:'Mission Type',shake_it:'Shake!',tap_activate:'Tap to activate',take_photo:'Take Photo (simulation)',
@@ -3592,7 +3619,9 @@ const I18N={
     ob_skip:'Skip',ob_inbound_badge:'You\'re in Korea',ob_lang_title:'Welcome to <em>Seoul</em>',ob_lang_sub:'Pick your language — change it anytime from the menu',ob_country_title:'Which country<br>will you <em>explore?</em>',ob_country_sub:'Pick a country to reveal its hidden spots and tours',ob_city_title:'Which city<br>will you <em>explore?</em>',ob_city_sub:'We\'ll prepare spots, tours & quests for your city',ob_interest_title:'What kind of<br><em>adventure?</em>',ob_interest_sub:'We\'ll surface matching missions first',ob_next:'Next →',ob_start:'Start exploring! 🚀',
     int_history:'History & Culture',int_history_sub:'Heritage · Museums',int_food:'Food Tour',int_food_sub:'Local eats · Markets',int_kids:'Kids Quest',int_kids_sub:'Family · Children',int_trend:'Trending Spots',int_trend_sub:'Insta · Hot places',
     coming_soon:'Coming soon',current_label:'Current ✓',change_city:'Change →',more_cities:'🌏 More Cities',more_cities_sub:"Your adventure doesn't end here.",stamp_title:'🏆 Today\'s Stamp Card',stamp_sub:'Collect 5 to earn a special reward!',gallery_scan_title:'Scan an Artifact',gallery_scan_sub:'Point camera — Gemini analyzes instantly',art_notes:'🎨 Art Notes',art_notes_sub:'Gallery AI analysis records',switched_to:'Switched to {city} mode!',lang_changed:'Language set to English',foryou_title:'For You · Nearby',why_close_taste:'Right by you & your vibe',why_close:'Just steps away',why_taste:'Matches your taste',why_popular:'Trending now',pref_title:'Tune your recommendations',pref_updated:'Recommendations updated!',share_achievement:'Share achievement',share_conquered:'I conquered',share_now:'Share now',share_later:'Maybe later',share_copied:'Copied to clipboard!',passport_title:'Passport',passport_complete:'All spots conquered — Master Explorer!',arrival_title:'📍 Spot nearby!',arrival_go:'View',cat_outdoor_b:'Outdoor',cat_indoor_b:'Indoor',cat_food_b:'Food',m_quiz:'Quiz',m_shake:'Shake',m_touch:'Touch',m_photo:'Photo',m_gps:'GPS',q_shake:'Shake Mission',q_touch:'Touch Mission',q_photo:'Photo Mission',q_quest:'Quest',pts_unit:'pts',min_unit:'min',start_exploring:'Start Exploring',start_quest_cta:'Start Quest',ar_skip:'Can\'t find it? Start quest manually →',ar_scan_arrow:'AR Scan →',view_details_arrow:'View Details →',indoor_spot:'Indoor spot',quests_word:'Quests',coupons_word:'Coupons',active_explorer:'Active Explorer',point_camera_hint:'Point camera at a landmark or exhibit',gps_detected:'GPS detected',cam_auto:'Gemini Vision recognizes the exhibit automatically. No QR code needed.',trig_primary_title:'Arrive, then find the AR marker',trig_primary_desc:'When you reach the spot you\'ll get an alert. Tap Start Quest, then scan your surroundings to find the hidden AR marker.',trig_fallback:'Can\'t find the marker? Tap Start below to begin manually.',food_auto:'Walk close and your coupon is issued automatically.',gps_auto:'Walk close and GPS detects you automatically.',ar_point_artifact:'Point camera at the artifact · Gemini analyzing',ar_recognized_art:'✨ Artifact recognized!',ar_point_landmark:'Point camera at a landmark or exhibit',ar_analyzing:'Gemini Vision analyzing...',ar_recognized:'✓ Recognized!',gps_auto_detect:'GPS auto-detect',quests_completed:'quests completed',active_explorer_t:'Active Explorer',you_label:'You',lvl_1:'Curious Wanderer',lvl_2:'Street Explorer',lvl_3:'City Adventurer',lvl_4:'Heritage Hunter',lvl_5:'Master Explorer',lvl_next:'to next level',lvl_max:'Top tier reached!',tier_label:'Explorer Level',free_badge:'FREE',premium_badge:'PASS',locked_premium:'City Pass unlocks this',unlock_all:'Unlock all spots & tours',docu_title:'My Travel Story',docu_sub:'Your journey, auto-woven into a keepsake',docu_btn:'View My Story',docu_empty:'Complete quests to build your travel story',docu_visited:'Visited',docu_points:'Points earned',docu_share:'Share my story',rewards_internal:'Explorer Rewards',coupons_soon:'Partner coupons coming soon',coupons_soon_sub:'We\'re partnering with local cafés, shops & museums. For now, earn badges, levels & exclusive content!',unlock_content:'Unlock Bonus Content',unlock_content_sub:'Reach the points goal to reveal hidden spots & insider tips',unlocked:'Unlocked',locked:'Locked',q_quiz:'Quiz Mission',intent_explore:'Explore',intent_photo:'Photo',intent_discover:'Discover',intent_shop:'K-Shopping',intent_food:'Foodie',flagship_pilot:'Pilot SKU',reward_on_clear:'Complete to earn',reward_badge_generic:'Explorer Badge + points',reward_spot_tag:'Reward Spot',show_voucher:'Show Voucher',tour_complete_title:'Tour Complete!',reward_unlocked:'🎁 Hidden reward unlocked',find_on_map:'📍 Find it on the map',show_voucher_now:'🎟️ Show voucher now',later:'Later',voucher_hint:'Show this barcode in-store to redeem',tour_all_clear:'All spots cleared!',tour_progress:'Tour progress',tour_reward_ready:'Reward ready — finish to claim your gift!',tour_clear_all_for_reward:'Clear every spot to unlock a hidden reward',reward_earned:'Reward earned',audio_intro_title:'Audio intro',audio_playing:'Playing…',audio_intro_lead:'Your mission:',skip_photo:'Complete without photo',album_title:'Mission Album',album_empty:'Complete photo missions to fill your travel diary 📸',album_count:'photos',photo_framed:'Framed',photo_original:'Original',portrait_note:'Others may appear in your photo — please be considerate when sharing.',share_fallback:'Image saved & caption copied — post it on Instagram/TikTok!',onsite_title:'The answer is on-site.',onsite_desc:'No AR needed — every clue is on a real sign, plaque or menu in front of you. Being there is how you unlock it.',free_taster:'Free taster',in_pass:'In pass',pw_sub:'Full missions · AI guide · all spots unlocked',pw_beta_strong:'Early access',pw_beta_rest:'Launching soon — reserve your spot',pw_ask:'Which would you actually pay for? Tap it.',pw_cta:'Notify me at launch',pw_fine:'No charge now · We\'ll email you when it goes live',pw_signal_toast:'Thanks! You\'re on the early-access list',pw_day:'24 Hours',pw_day_label:'Day Pass',pw_week:'7 Days',pw_week_label:'City Pass',pw_month:'30 Days',pw_month_label:'Multi-City',pw_feat1:'All Seoul missions unlocked',pw_feat2:'AI guide content for every spot',pw_feat3:'Themed tour routes & rewards',pw_feat4:'6 languages + Kids Mode',
-    rs_starting_point:'Starting point',rs_min_from_prev:'min from previous spot',pts_total_prefix:'Total',pts_short:'pts'
+    rs_starting_point:'Starting point',rs_min_from_prev:'min from previous spot',pts_total_prefix:'Total',pts_short:'pts',
+    how_quiz:'Find the answer on a real sign or plaque here, then tap your choice.',how_photo:'Frame the shot from the marked viewpoint to clear it.',how_shake:'Shake your phone on the spot to trigger the moment.',how_touch:'Tap the on-screen targets to collect your stamps.',
+    cat_photo:'Photo',cat_quest:'Quest'
   },
   KO:{
     tab_home:'홈',tab_map:'지도',tab_scan:'스캔',tab_tours:'투어',tab_kids:'키즈',tab_rewards:'리워드',
@@ -3606,7 +3635,7 @@ const I18N={
     rank_title:'리더보드 🏆',rank_sub:'실시간 · {city} 탐험가 · 5분마다 업데이트',
     rewards_title:'내 지갑 🎁',rewards_sub:'쿠폰 · 아트 노트 · 탐험 리워드',earned_coupons:'획득한 쿠폰',
     creator_title:'크리에이터 스튜디오 🎬',creator_sub:'가이드 제작 · 40% 수수료 적립',creator_tab_guide:'내 가이드',creator_tab_add:'스폿 추가',creator_tab_earn:'수익',
-    ss_distance:'거리',ss_points:'포인트',ss_playtime:'플레이타임',ss_visitors:'방문자',back_to_list:'← 목록으로',
+    ss_distance:'거리',ss_points:'포인트',ss_playtime:'플레이타임',ss_visitors:'방문자',back_to_list:'← 목록으로',how_to_play:'이 퀘스트 진행 방법',
     kids_tag:'🌟 키즈 존 · 5–15세',kids_title:'어린 탐험가를 위한<br>{city} 퀘스트!',
     visitors_today:'명 방문 중',spots_count:'개 스폿',view:'보기',view_route:'코스 보기',
     signature_menu:'대표 메뉴',mission:'미션',mission_type:'미션 타입',shake_it:'흔들기!',tap_activate:'탭하여 활성화',take_photo:'사진 찍기 (시뮬레이션)',
@@ -3615,7 +3644,9 @@ const I18N={
     ob_skip:'건너뛰기',ob_inbound_badge:'한국에 오신 걸 환영해요',ob_lang_title:'<em>서울</em>에 오신 것을<br>환영합니다',ob_lang_sub:'언어를 선택하세요 — 메뉴에서 언제든 변경 가능',ob_country_title:'어느 나라를<br><em>탐험</em>할까요?',ob_country_sub:'국가를 선택하면 숨겨진 스폿과 투어를 보여드립니다',ob_city_title:'어떤 도시를<br><em>탐험</em>할까요?',ob_city_sub:'도시에 맞는 스폿·투어·퀘스트를 준비해드립니다',ob_interest_title:'어떤 탐험을<br><em>원하나요?</em>',ob_interest_sub:'관심사에 맞는 미션을 먼저 보여드립니다',ob_next:'다음 →',ob_start:'탐험 시작! 🚀',
     int_history:'역사 & 문화',int_history_sub:'유적지 · 박물관',int_food:'미식 투어',int_food_sub:'로컬 맛집 · 마켓',int_kids:'키즈 퀘스트',int_kids_sub:'어린이 · 가족',int_trend:'트렌드 스폿',int_trend_sub:'인스타 · 힙플레이스',
     coming_soon:'준비 중',current_label:'현재 ✓',change_city:'변경 →',more_cities:'🌏 다른 도시 탐험',more_cities_sub:'탐험은 여기서 끝나지 않습니다.',stamp_title:'🏆 오늘의 스탬프 카드',stamp_sub:'5개 모으면 특별 리워드 획득!',gallery_scan_title:'유물 스캔하기',gallery_scan_sub:'카메라를 비추면 — Gemini가 즉시 분석합니다',art_notes:'🎨 아트 노트',art_notes_sub:'갤러리 AI 분석 기록',switched_to:'{city} 탐험 모드로 전환되었습니다!',lang_changed:'언어가 한국어로 설정되었습니다',foryou_title:'맞춤 추천 · 내 주변',why_close_taste:'가깝고 취향에 딱',why_close:'바로 근처',why_taste:'취향에 맞아요',why_popular:'지금 인기',pref_title:'추천 취향 설정',pref_updated:'추천이 업데이트됐어요!',share_achievement:'성과 공유하기',share_conquered:'내가 정복한 곳',share_now:'지금 공유',share_later:'나중에',share_copied:'클립보드에 복사됐어요!',passport_title:'여권',passport_complete:'모든 스폿 정복 — 마스터 탐험가!',arrival_title:'📍 근처에 스폿이 있어요!',arrival_go:'보기',cat_outdoor_b:'야외',cat_indoor_b:'실내',cat_food_b:'맛집',m_quiz:'퀴즈',m_shake:'흔들기',m_touch:'터치',m_photo:'사진',m_gps:'GPS',q_shake:'흔들기 미션',q_touch:'터치 미션',q_photo:'사진 미션',q_quest:'퀘스트',pts_unit:'포인트',min_unit:'분',start_exploring:'탐험 시작',start_quest_cta:'퀘스트 시작',ar_skip:'못 찾으시겠나요? 수동으로 퀘스트 시작 →',ar_scan_arrow:'AR 스캔 →',view_details_arrow:'상세 보기 →',indoor_spot:'실내 스폿',quests_word:'퀘스트',coupons_word:'쿠폰',active_explorer:'활동 탐험가',point_camera_hint:'랜드마크나 전시물에 카메라를 비추세요',gps_detected:'GPS 감지됨',cam_auto:'Gemini Vision이 전시물을 자동 인식합니다. QR 코드 불필요.',trig_primary_title:'도착하면 AR 마커를 찾으세요',trig_primary_desc:'스폿에 도착하면 알림이 울립니다. 퀘스트 시작을 누른 뒤 주변을 비추면 숨겨진 AR 마커가 나타납니다.',trig_fallback:'마커를 못 찾겠나요? 아래 시작 버튼으로 수동 시작.',food_auto:'가까이 가면 쿠폰이 자동 발급됩니다.',gps_auto:'가까이 가면 GPS가 자동 감지합니다.',ar_point_artifact:'유물에 카메라를 비추세요 · Gemini 분석 중',ar_recognized_art:'✨ 유물 인식 완료!',ar_point_landmark:'랜드마크나 전시물에 카메라를 비추세요',ar_analyzing:'Gemini Vision 분석 중...',ar_recognized:'✓ 인식 완료!',gps_auto_detect:'GPS 자동 감지',quests_completed:'퀘스트 완료',active_explorer_t:'활동 탐험가',you_label:'나',lvl_1:'호기심 여행자',lvl_2:'거리 탐험가',lvl_3:'도시 모험가',lvl_4:'헤리티지 헌터',lvl_5:'마스터 탐험가',lvl_next:'다음 레벨까지',lvl_max:'최고 등급 달성!',tier_label:'탐험가 레벨',free_badge:'무료',premium_badge:'패스',locked_premium:'시티 패스로 해금',unlock_all:'모든 스폿과 투어 해금',docu_title:'나의 여행 스토리',docu_sub:'당신의 여정이 기념품으로 자동 완성됩니다',docu_btn:'내 스토리 보기',docu_empty:'퀘스트를 완료해 여행 스토리를 만들어보세요',docu_visited:'방문',docu_points:'획득 포인트',docu_share:'내 스토리 공유',rewards_internal:'탐험가 리워드',coupons_soon:'제휴 쿠폰 준비 중',coupons_soon_sub:'현지 카페·상점·박물관과 제휴를 준비 중입니다. 지금은 배지·레벨·전용 콘텐츠를 모아보세요!',unlock_content:'보너스 콘텐츠 해금',unlock_content_sub:'포인트 목표를 달성하면 숨겨진 스폿과 현지 팁이 공개됩니다',unlocked:'해금됨',locked:'잠김',q_quiz:'퀴즈 미션',intent_explore:'놀기',intent_photo:'인생샷',intent_discover:'찾기',intent_shop:'K-쇼핑',intent_food:'노포',flagship_pilot:'파일럿 상품',reward_on_clear:'완료 시 획득',reward_badge_generic:'탐험가 배지 + 포인트',reward_spot_tag:'보상 스폿',show_voucher:'바우처 보기',tour_complete_title:'투어 완주!',reward_unlocked:'🎁 숨겨진 보상 해제',find_on_map:'📍 지도에서 찾기',show_voucher_now:'🎟️ 지금 바우처 보기',later:'나중에',voucher_hint:'매장에서 이 바코드를 제시하세요',tour_all_clear:'모든 스폿 클리어!',tour_progress:'투어 진행도',tour_reward_ready:'보상 준비됨 — 완주하고 선물을 받으세요!',tour_clear_all_for_reward:'모든 스폿을 클리어하면 숨겨진 보상 해제',reward_earned:'획득한 보상',audio_intro_title:'오디오 소개',audio_playing:'재생 중…',audio_intro_lead:'미션 안내:',skip_photo:'사진 없이 완료',album_title:'미션 앨범',album_empty:'포토 미션을 완료해 여행 일기를 채워보세요 📸',album_count:'장',photo_framed:'프레임',photo_original:'원본',portrait_note:'사진에 타인이 찍힐 수 있어요 — 공유 시 배려해주세요.',share_fallback:'이미지 저장 & 캡션 복사됨 — 인스타/틱톡에 올려보세요!',onsite_title:'정답은 현장에 있어요.',onsite_desc:'AR 필요 없음 — 모든 단서는 눈앞의 실제 간판·명판·메뉴에 있습니다. 그곳에 있어야만 풀립니다.',free_taster:'무료 맛보기',in_pass:'패스 포함',pw_sub:'전체 미션 · AI 가이드 · 모든 스폿 해금',pw_beta_strong:'얼리 액세스',pw_beta_rest:'곧 출시 — 미리 등록하세요',pw_ask:'실제로 결제하실 플랜을 눌러주세요.',pw_cta:'출시 시 알림 받기',pw_fine:'지금 결제 없음 · 출시되면 이메일로 알려드려요',pw_signal_toast:'감사합니다! 얼리 액세스 명단에 등록됐어요',pw_day:'24시간',pw_day_label:'데이 패스',pw_week:'7일',pw_week_label:'시티 패스',pw_month:'30일',pw_month_label:'멀티시티',pw_feat1:'서울 전체 미션 해금',pw_feat2:'모든 스폿의 AI 가이드 콘텐츠',pw_feat3:'테마 투어 코스 & 리워드',pw_feat4:'6개 언어 + 키즈 모드',
-    rs_starting_point:'출발 지점',rs_min_from_prev:'분 (이전 스폿에서)',pts_total_prefix:'총',pts_short:'포인트'
+    rs_starting_point:'출발 지점',rs_min_from_prev:'분 (이전 스폿에서)',pts_total_prefix:'총',pts_short:'포인트',
+    how_quiz:'현장의 실제 간판·명판에서 답을 찾아 선택지를 탭하세요.',how_photo:'표시된 지점에서 구도를 잡아 촬영하면 완료돼요.',how_shake:'현장에서 폰을 흔들어 미션을 발동하세요.',how_touch:'화면의 타깃을 탭해 스탬프를 모으세요.',
+    cat_photo:'인생샷',cat_quest:'미션'
   },
   JA:{
     tab_home:'ホーム',tab_map:'マップ',tab_scan:'スキャン',tab_tours:'ツアー',tab_kids:'キッズ',tab_rewards:'特典',
@@ -3629,7 +3660,7 @@ const I18N={
     rank_title:'ランキング 🏆',rank_sub:'ライブ · {city}探検家 · 5分ごと更新',
     rewards_title:'マイウォレット 🎁',rewards_sub:'クーポン · アートノート · 探検特典',earned_coupons:'獲得クーポン',
     creator_title:'クリエイタースタジオ 🎬',creator_sub:'ガイド作成 · 40%報酬獲得',creator_tab_guide:'マイガイド',creator_tab_add:'スポット追加',creator_tab_earn:'収益',
-    ss_distance:'距離',ss_points:'ポイント',ss_playtime:'所要時間',ss_visitors:'訪問者',back_to_list:'← リストに戻る',
+    ss_distance:'距離',ss_points:'ポイント',ss_playtime:'所要時間',ss_visitors:'訪問者',back_to_list:'← リストに戻る',how_to_play:'クエストの遊び方',
     kids_tag:'🌟 キッズゾーン · 5〜15歳',kids_title:'若き探検家のための<br>{city}クエスト！',
     visitors_today:'人が訪問中',spots_count:'スポット',view:'見る',view_route:'コースを見る',
     signature_menu:'看板メニュー',mission:'ミッション',mission_type:'ミッションタイプ',shake_it:'振って！',tap_activate:'タップして起動',take_photo:'写真を撮る (シミュレーション)',
@@ -3651,7 +3682,7 @@ const I18N={
     rank_title:'排行榜 🏆',rank_sub:'实时 · {city}探险家 · 每5分钟更新',
     rewards_title:'我的钱包 🎁',rewards_sub:'优惠券 · 艺术笔记 · 探险奖励',earned_coupons:'已获得优惠券',
     creator_title:'创作者工作室 🎬',creator_sub:'制作导览 · 赚取40%佣金',creator_tab_guide:'我的导览',creator_tab_add:'添加地点',creator_tab_earn:'收益',
-    ss_distance:'距离',ss_points:'积分',ss_playtime:'时长',ss_visitors:'访客',back_to_list:'← 返回列表',
+    ss_distance:'距离',ss_points:'积分',ss_playtime:'时长',ss_visitors:'访客',back_to_list:'← 返回列表',how_to_play:'任务玩法',
     kids_tag:'🌟 儿童专区 · 5–15岁',kids_title:'为小探险家打造的<br>{city}任务！',
     visitors_today:'人正在访问',spots_count:'个地点',view:'查看',view_route:'查看路线',
     signature_menu:'招牌菜单',mission:'任务',mission_type:'任务类型',shake_it:'摇一摇！',tap_activate:'点击激活',take_photo:'拍照 (模拟)',
@@ -3673,7 +3704,7 @@ const I18N={
     rank_title:'Clasificación 🏆',rank_sub:'En vivo · Explorador de {city} · Actualizado cada 5 min',
     rewards_title:'Mi Cartera 🎁',rewards_sub:'Cupones · Notas de Arte · Premios',earned_coupons:'Cupones Obtenidos',
     creator_title:'Estudio de Creador 🎬',creator_sub:'Crea tu guía · Gana 40% de comisión',creator_tab_guide:'Mi Guía',creator_tab_add:'Añadir Lugar',creator_tab_earn:'Ganancias',
-    ss_distance:'Distancia',ss_points:'Puntos',ss_playtime:'Duración',ss_visitors:'Visitantes',back_to_list:'← Volver a la lista',
+    ss_distance:'Distancia',ss_points:'Puntos',ss_playtime:'Duración',ss_visitors:'Visitantes',back_to_list:'← Volver a la lista',how_to_play:'Cómo jugar esta misión',
     kids_tag:'🌟 Zona Niños · 5–15 años',kids_title:'¡Misión {city}<br>para jóvenes exploradores!',
     visitors_today:'visitando hoy',spots_count:' lugares',view:'Ver',view_route:'Ver Ruta',
     signature_menu:'Menú Estrella',mission:'Misión',mission_type:'Tipo de Misión',shake_it:'¡Agita!',tap_activate:'Toca para activar',take_photo:'Tomar Foto (simulación)',
@@ -3695,7 +3726,7 @@ const I18N={
     rank_title:'Classement 🏆',rank_sub:'En direct · Explorateur de {city} · Mis à jour toutes les 5 min',
     rewards_title:'Mon Portefeuille 🎁',rewards_sub:'Coupons · Notes d\'Art · Récompenses',earned_coupons:'Coupons Gagnés',
     creator_title:'Studio Créateur 🎬',creator_sub:'Créez votre guide · Gagnez 40% de commission',creator_tab_guide:'Mon Guide',creator_tab_add:'Ajouter un Lieu',creator_tab_earn:'Revenus',
-    ss_distance:'Distance',ss_points:'Points',ss_playtime:'Durée',ss_visitors:'Visiteurs',back_to_list:'← Retour à la liste',
+    ss_distance:'Distance',ss_points:'Points',ss_playtime:'Durée',ss_visitors:'Visiteurs',back_to_list:'← Retour à la liste',how_to_play:'Comment jouer',
     kids_tag:'🌟 Espace Enfants · 5–15 ans',kids_title:'Quête {city}<br>pour jeunes explorateurs !',
     visitors_today:'visitent aujourd\'hui',spots_count:' lieux',view:'Voir',view_route:'Voir l\'Itinéraire',
     signature_menu:'Menu Signature',mission:'Mission',mission_type:'Type de Mission',shake_it:'Secouez !',tap_activate:'Touchez pour activer',take_photo:'Prendre une Photo (simulation)',
