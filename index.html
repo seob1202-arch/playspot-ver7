@@ -62,12 +62,12 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 #view-home{padding:0}
 .home-hero{position:relative;height:200px;flex-shrink:0;overflow:hidden;margin:0 18px;border-radius:28px}
 .home-hero-bg{position:absolute;inset:0;background:url('https://picsum.photos/id/1082/800/400') center/cover;filter:brightness(.55) contrast(1.1)}
-.home-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,32,.95) 0%,transparent 60%)}
+.home-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,24,.96) 0%,rgba(10,14,24,.55) 45%,rgba(10,14,24,.2) 100%)}
 .home-hero-content{position:absolute;bottom:0;left:0;right:0;padding:18px 20px}
 .hero-tag{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
 .hero-tag::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent)}
-.hero-title{font-size:26px;font-weight:800;color:var(--txt1);line-height:1.2;margin-bottom:4px}
-.hero-sub{font-size:13px;color:var(--txt2)}
+.hero-title{font-size:26px;font-weight:800;color:#FFFFFF;line-height:1.2;margin-bottom:4px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .home-stats{display:flex;gap:8px;padding:16px 18px 0;flex-shrink:0}
 .hstat{flex:1;background:var(--bg1);border:1px solid var(--border);border-radius:var(--rs);padding:12px 8px;text-align:center}
 .hstat-v{font-size:17px;font-weight:700;color:var(--txt1);margin-bottom:2px}
@@ -1015,9 +1015,9 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .gcp-btn.skip{background:transparent;color:var(--txt3);font-weight:600;font-size:12.5px;padding:9px}
 .gcp-btn:disabled{opacity:.5}
 .gcp-hint{font-size:11.5px;color:var(--txt3);text-align:center;margin:0;font-weight:600}
-.gcp-callout{background:var(--blue-dim);border:1px solid rgba(91,176,232,.3);border-radius:14px;padding:13px 15px}
-.gcp-callout .ko{margin:0;font-size:17px;font-weight:800;color:#bfe0ff}
-.gcp-callout .en{margin:5px 0 0;font-size:12.5px;color:#8fbef0}
+.gcp-callout{background:var(--blue-dim);border:1px solid rgba(61,155,224,.35);border-radius:14px;padding:13px 15px}
+.gcp-callout .ko{margin:0;font-size:17px;font-weight:800;color:#1A5A8A}
+.gcp-callout .en{margin:5px 0 0;font-size:12.5px;color:#3D7CAD}
 .gcp-digits{display:flex;gap:8px;justify-content:center}
 .gcp-digit{width:50px;height:58px;text-align:center;font-size:25px;font-weight:800;font-family:'Outfit',sans-serif;background:var(--bg2);color:var(--txt1);border:1px solid var(--border2);border-radius:13px}
 .gcp-digit:focus{outline:none;border-color:var(--accent)}
@@ -1905,14 +1905,14 @@ function rebuildMapMarkers(){
       // Bonus reward spot — distinct gold marker + voucher popup
       const ricon=L.divIcon({className:'',html:`<div class="lf-mk reward">${s.emoji}</div>`,iconSize:[48,48],iconAnchor:[24,24]});
       const rmk=L.marker([s.lat,s.lng],{icon:ricon}).addTo(map);
-      rmk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--gold-dim);color:var(--gold);padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">🎁 ${t('reward_spot_tag')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${s.name}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${REWARD_SPOT.voucher.perk}</div><button onclick="openVoucher();document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:linear-gradient(135deg,var(--gold),var(--accent));border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#1a1206;cursor:pointer;font-family:'Outfit',sans-serif">🎟️ ${t('show_voucher')}</button></div>`,{maxWidth:220,className:'lf-popup'});
+      rmk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--gold-dim);color:var(--gold);padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">🎁 ${t('reward_spot_tag')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${koData(s.name)}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${REWARD_SPOT.voucher.perk}</div><button onclick="openVoucher();document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:linear-gradient(135deg,var(--gold),var(--accent));border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#1a1206;cursor:pointer;font-family:'Outfit',sans-serif">🎟️ ${t('show_voucher')}</button></div>`,{maxWidth:220,className:'lf-popup'});
       spotMarkers[s.id]=rmk;
       return;
     }
     const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat}${s.near?' near':''}">${s.emoji}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
     const mk=L.marker([s.lat,s.lng],{icon}).addTo(map);
     const borderCol=s.cat==='indoor'?'var(--accent2)':s.cat==='food'?'var(--orange)':'var(--blue)';
-    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${s.name}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">${s.trigger==='cam'?'📸 '+t('ar_scan_arrow'):'⚡ '+t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
+    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${koData(s.name)}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">${s.trigger==='cam'?'📸 '+t('ar_scan_arrow'):'⚡ '+t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
     spotMarkers[s.id]=mk;
   });
   try{map.setView(c.center,c.zoom,{animate:true});}catch(e){}
@@ -2188,11 +2188,11 @@ function buildHomeProgramScroll(){
     <div class="prog-card" onclick="openRoute('${tp.id}')">
       <img class="prog-card-img" src="${tp.img}" alt="">
       <div class="prog-card-body">
-        <div class="prog-card-tag" style="background:${tp.tagBg};color:${tp.tagColor}">${tp.tag}</div>
-        <div class="prog-card-name">${tp.name}</div>
+        <div class="prog-card-tag" style="background:${tp.tagBg};color:${tp.tagColor}">${koData(tp.tag)}</div>
+        <div class="prog-card-name">${koData(tp.name)}</div>
         <div class="prog-card-meta">⏱ ${tp.duration} · 📍 ${tp.spots.length}${t('spots_count')}</div>
         <div class="prog-card-foot">
-          <div class="prog-card-spots">${tp.spots.slice(0,2).join(' · ')}${tp.spots.length>2?'…':''}</div>
+          <div class="prog-card-spots">${tp.spots.slice(0,2).map(koData).join(' · ')}${tp.spots.length>2?'…':''}</div>
           <button class="prog-card-btn">${t('view')}</button>
         </div>
       </div>
@@ -2212,20 +2212,20 @@ function buildTourPrograms(){
         ${flagRibbon}
         <div class="tprog-img-info">
           <div class="tprog-badges">${intentBadge}${tp.time?`<div class="tprog-time">⏱ ${tp.time}</div>`:''}</div>
-          <div class="tprog-name">${tp.name}</div>
+          <div class="tprog-name">${koData(tp.name)}</div>
         </div>
       </div>
       <div class="tprog-body">
         <div class="tour-verified"><span class="ss-verified">✓ ${currentLang==='KO'?'전문가 검증 정보':currentLang==='JA'?'専門家による検証':currentLang==='ZH'?'专家核实信息':currentLang==='ES'?'Datos verificados':currentLang==='FR'?'Infos vérifiées':'Expert-verified facts'}</span></div>
-        <div class="tprog-desc">${tp.desc}</div>
+        <div class="tprog-desc">${koData(tp.desc)}</div>
         <div class="tprog-meta">
           <div class="tprog-meta-item">⏱ ${tp.duration}</div>
           <div class="tprog-meta-item">🗺 ${tp.distance}</div>
           <div class="tprog-meta-item">📍 ${tp.spots.length}${t('spots_count')}</div>
         </div>
-        <div class="tprog-spots">${tp.spots.map(s=>`<div class="tprog-spot-pill">📍 ${s}</div>`).join('')}</div>
+        <div class="tprog-spots">${tp.spots.map(s=>`<div class="tprog-spot-pill">📍 ${koData(s)}</div>`).join('')}</div>
         <div class="tprog-foot">
-          <div class="tprog-reward">🎁 ${tp.reward}</div>
+          <div class="tprog-reward">🎁 ${koData(tp.reward)}</div>
           <button class="tprog-btn">${t('view_route')}</button>
         </div>
       </div>
@@ -2248,8 +2248,8 @@ function openRoute(tpId){
       <img src="${tp.img}" alt="">
       <div class="route-hero-overlay"></div>
       <div class="route-hero-info">
-        <div class="route-hero-tag">${intentTag}${tp.time?'⏱ '+tp.time+' · ':''}총 +${totalPts} pts</div>
-        <div class="route-hero-desc">${tp.desc}</div>
+        <div class="route-hero-tag">${intentTag}${tp.time?'⏱ '+tp.time+' · ':''}${t('pts_total_prefix')} +${totalPts} ${t('pts_short')}</div>
+        <div class="route-hero-desc">${koData(tp.desc)}</div>
       </div>
     </div>
     <div class="route-onsite">📍 <strong>${t('onsite_title')}</strong> ${t('onsite_desc')}</div>
@@ -2266,19 +2266,19 @@ function openRoute(tpId){
     <div class="route-steps-title">${t('spot_route')}</div>
     ${steps.map((st,i)=>{
       const mapsUrl=st.lat?`https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lng}&travelmode=walking`:'#';
-      const walkLabel=st.walkMin>0?`🚶 ~${st.walkMin} min from previous spot`:'🚩 Starting point';
+      const walkLabel=st.walkMin>0?`🚶 ~${st.walkMin} ${t('rs_min_from_prev')}`:'🚩 '+t('rs_starting_point');
       const freeTag=st.free?`<div class="rs-mission-tag" style="background:var(--green-dim);color:var(--green)">🆓 ${t('free_taster')}</div>`:'';
       const lockTag=(!st.free&&tp.flagship)?`<div class="rs-mission-tag" style="background:var(--bg2);color:var(--txt3)">🔒 ${t('in_pass')}</div>`:'';
       return`<div class="route-step">
         <div class="rs-num ${st.status}">${st.status==='done'?'✓':st.status==='now'?'→':i+1}</div>
         <div class="rs-info">
           <div style="font-size:20px;margin-bottom:3px">${st.icon}</div>
-          <div class="rs-name">${st.name}</div>
-          <div class="rs-meta">${st.meta}</div>
+          <div class="rs-name">${koData(st.name)}</div>
+          <div class="rs-meta">${koData(st.meta)}</div>
           ${st.walkMin!=null?`<div style="font-size:10px;color:var(--txt3);margin-top:2px;font-weight:600">${walkLabel}</div>`:''}
           <div style="display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap">
-            <div class="rs-mission-tag" style="background:var(--accent-dim);color:var(--accent2)">⚡ ${st.mission}</div>
-            ${st.pts?`<div class="rs-mission-tag" style="background:var(--green-dim);color:var(--green)">+${st.pts} pts</div>`:''}
+            <div class="rs-mission-tag" style="background:var(--accent-dim);color:var(--accent2)">⚡ ${koData(st.mission)}</div>
+            ${st.pts?`<div class="rs-mission-tag" style="background:var(--green-dim);color:var(--green)">+${st.pts} ${t('pts_short')}</div>`:''}
             ${freeTag}${lockTag}
             ${mapsUrl!='#'?`<button onclick="window.open('${mapsUrl}','_blank')" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(74,158,255,.25);border-radius:8px;padding:3px 8px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap">🗺️ ${t('navigate')}</button>`:''}
           </div>
@@ -2287,7 +2287,7 @@ function openRoute(tpId){
     }).join('')}
     <div style="background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:8px;margin-bottom:4px">
       <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-bottom:6px">${t('completion_reward')}</div>
-      <div style="font-size:14px;font-weight:700;color:var(--txt1)">${tp.reward}</div>
+      <div style="font-size:14px;font-weight:700;color:var(--txt1)">${koData(tp.reward)}</div>
     </div>
     <div class="route-start-btn">
       <button class="btn-primary" onclick="startProgramOnMap('${tp.id}')">🚀 ${t('start_exploring')}</button>
@@ -2326,7 +2326,7 @@ function buildHomeList(spots){
       </div>
       <div class="scard-body">
         <div class="scard-type" style="background:${tb};color:${tc}">${typeLbl}</div>
-        <div class="scard-name">${s.name}</div>
+        <div class="scard-name">${koData(s.name)}</div>
         <div class="scard-sub">${distLabel(s.dist)} · ${s.today} ${t('visitors_today')}</div>
         <div class="scard-bot">
           <div class="scard-pts" style="color:${tc}">+${s.pts} ${t('pts_unit')}</div>
@@ -2427,7 +2427,7 @@ function buildForYou(){
     return `<div class="fy-card" onclick="openSpotDetail(${s.id})">
       <div class="fy-card-img"><img src="${s.img}" alt=""><div class="fy-card-badge" style="background:${tb};color:${tc}">${typeLbl} ${distLbl}</div></div>
       <div class="fy-card-body">
-        <div class="fy-card-name">${s.name}</div>
+        <div class="fy-card-name">${koData(s.name)}</div>
         <div class="fy-card-why">${why}</div>
         <div class="fy-card-foot"><span style="color:${tc};font-weight:700">+${s.pts} pts</span><span class="fy-card-go">${t('view')} →</span></div>
       </div>
@@ -2476,7 +2476,7 @@ function buildDrawerList(spots){
     el.innerHTML+=`<div class="dspot${s.near?' near':''}" onclick="openSpotDetail(${s.id})">
       <div class="dspot-icon ${s.cat}">${s.emoji}</div>
       <div class="dspot-mid">
-        <div class="dspot-name">${s.name}</div>
+        <div class="dspot-name">${koData(s.name)}</div>
         <div style="font-size:11px;color:var(--txt3);margin-top:2px">${getMissionLabel(s)}</div>
       </div>
       <div class="dspot-right">
@@ -2506,7 +2506,7 @@ function initMap(){
     const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat}${s.near?' near':''}">${s.emoji}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
     const mk=L.marker([s.lat,s.lng],{icon}).addTo(map);
     const borderCol=s.cat==='indoor'?'var(--accent2)':s.cat==='food'?'var(--orange)':'var(--blue)';
-    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${s.name}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">${s.trigger==='cam'?'📸 '+t('ar_scan_arrow'):'⚡ '+t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
+    mk.bindPopup(`<div style="padding:14px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:${s.cat==='indoor'?'rgba(255,157,77,.12)':s.cat==='food'?'rgba(255,138,0,.13)':'rgba(74,158,255,.13)'};color:${borderCol};padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:7px">${s.cat==='indoor'?t('cat_indoor_b'):s.cat==='food'?t('cat_food_b'):t('cat_outdoor_b')}</div><div style="font-size:15px;font-weight:700;color:#1C2230;margin-bottom:3px">${koData(s.name)}</div><div style="font-size:11px;color:#5C6275;margin-bottom:9px">${distLabel(s.dist)} · +${s.pts} ${t('pts_unit')}</div><button onclick="openSpotDetail(${s.id});document.querySelectorAll('.leaflet-popup-close-button').forEach(b=>b.click())" style="width:100%;background:${borderCol};border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:'Outfit',sans-serif">${s.trigger==='cam'?'📸 '+t('ar_scan_arrow'):'⚡ '+t('view_details_arrow')}</button></div>`,{maxWidth:220,className:'lf-popup'});
     spotMarkers[s.id]=mk;
   });
   // Apply current filter (all spots by default, or only the active program's spots)
@@ -2563,7 +2563,7 @@ function applyMapFilter(){
     progSpots.filter(s=>s.synthetic&&s.lat&&s.lng).forEach(s=>{
       const icon=L.divIcon({className:'',html:`<div class="lf-mk ${s.cat||'outdoor'}">${s.emoji||'📍'}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
       const mk=L.marker([s.lat,s.lng],{icon}).addTo(map);
-      mk.bindPopup(`<div style="padding:14px"><div style="font-size:15px;font-weight:700;color:#fff">${s.name}</div></div>`,{maxWidth:220,className:'lf-popup'});
+      mk.bindPopup(`<div style="padding:14px"><div style="font-size:15px;font-weight:700;color:#fff">${koData(s.name)}</div></div>`,{maxWidth:220,className:'lf-popup'});
       programLayers.push(mk);
     });
     const pts=progSpots.filter(s=>s.lat&&s.lng).map(s=>[s.lat,s.lng]);
@@ -2640,7 +2640,7 @@ function openSpotDetail(id){
   const s=currentSpot;
   stopAudio();audioProgress=0;try{stopIntroAudio();}catch(e){}
   document.getElementById('ss-img').src=s.img;
-  document.getElementById('ss-name').textContent=s.name;
+  document.getElementById('ss-name').textContent=koData(s.name);
   const tc=s.cat==='indoor'?'var(--accent2)':s.cat==='food'?'var(--orange)':'var(--blue)';
   const tb=s.cat==='indoor'?'var(--accent-dim)':s.cat==='food'?'var(--orange-dim)':'var(--blue-dim)';
   const badge=document.getElementById('ss-type-badge');
@@ -2655,14 +2655,14 @@ function openSpotDetail(id){
   let hookEl=document.getElementById('ss-hook');
   if(!hookEl){hookEl=document.createElement('div');hookEl.id='ss-hook';hookEl.className='ss-hook';descEl.parentNode.insertBefore(hookEl,descEl);}
   hookEl.style.display=s.hook?'flex':'none';
-  if(s.hook)hookEl.innerHTML=`<span class="ss-hook-ic">💡</span><span>${s.hook}</span>`;
+  if(s.hook)hookEl.innerHTML=`<span class="ss-hook-ic">💡</span><span>${koData(s.hook)}</span>`;
   let srcEl=document.getElementById('ss-source');
   if(!srcEl){srcEl=document.createElement('div');srcEl.id='ss-source';srcEl.className='ss-source';descEl.parentNode.insertBefore(srcEl,descEl.nextSibling);}
   if(s.source){srcEl.style.display='flex';srcEl.innerHTML=`<span class="ss-verified">✓ ${currentLang==='KO'?'검증됨':currentLang==='JA'?'検証済み':currentLang==='ZH'?'已核实':currentLang==='ES'?'Verificado':currentLang==='FR'?'Vérifié':'Verified'}</span><span class="ss-source-txt">${s.source}${s.updated?` · ${currentLang==='KO'?'업데이트':'Updated'} ${s.updated}`:''}</span>`;}
   else srcEl.style.display='none';
   const fm=document.getElementById('ss-food-menu');
   if(s.isFood&&s.menu){
-    fm.innerHTML=`<div class="food-menu-card"><div class="food-menu-title">${t('signature_menu')}</div>${s.menu.map(m=>`<div class="food-menu-item"><div class="fmi-emoji">${m.emoji}</div><div class="fmi-info"><div class="fmi-name">${m.name}</div><div class="fmi-desc">${m.desc}</div>${m.badge?`<div class="fmi-badge">${m.badge}</div>`:''}</div><div style="text-align:right"><div class="fmi-price">${m.price}</div></div></div>`).join('')}</div>`;
+    fm.innerHTML=`<div class="food-menu-card"><div class="food-menu-title">${t('signature_menu')}</div>${s.menu.map(m=>`<div class="food-menu-item"><div class="fmi-emoji">${m.emoji}</div><div class="fmi-info"><div class="fmi-name">${koData(m.name)}</div><div class="fmi-desc">${koData(m.desc)}</div>${m.badge?`<div class="fmi-badge">${m.badge}</div>`:''}</div><div style="text-align:right"><div class="fmi-price">${m.price}</div></div></div>`).join('')}</div>`;
   }else{fm.innerHTML='';}
   const tb2=document.getElementById('ss-trig');
   const altEl=document.getElementById('ss-trig-alt');
@@ -3164,7 +3164,7 @@ function openTravelStory(){
           ${visited.map((s,i)=>`<div class="docu-tl-item">
             <div class="docu-tl-dot">${s.emoji}</div>
             ${i<visited.length-1?'<div class="docu-tl-line"></div>':''}
-            <div class="docu-tl-body"><div class="docu-tl-name">${s.name}</div><div class="docu-tl-pts">+${s.pts} pts</div></div>
+            <div class="docu-tl-body"><div class="docu-tl-name">${koData(s.name)}</div><div class="docu-tl-pts">+${s.pts} pts</div></div>
           </div>`).join('')}
         </div>
         <div class="docu-doc-foot">
@@ -3269,7 +3269,7 @@ function openPhotoDetail(id){
       <div class="pd-img-wrap"><img id="pd-img" src="${hasFrame?p.framed:p.clean}" alt=""></div>
       <div class="pd-meta">
         <div class="pd-spot">${p.spotName}</div>
-        <div class="pd-sub">${p.city} · ${p.mission} · ${new Date(p.date).toLocaleDateString()}</div>
+        <div class="pd-sub">${koData(p.city)} · ${koData(p.mission)} · ${new Date(p.date).toLocaleDateString()}</div>
       </div>
       ${hasFrame?`<div class="pd-toggle">
         <button id="pd-tg-framed" class="pd-tg-btn on" onclick="pdShow('${p.id}',true)">🖼️ ${t('photo_framed')}</button>
@@ -3426,7 +3426,7 @@ function buildPassport(){
   card.innerHTML=SPOTS.map(s=>{
     const done=set.has(s.id);
     const tc=s.cat==='indoor'?'var(--accent2)':s.cat==='food'?'var(--orange)':'var(--blue)';
-    return `<div class="pp-stamp ${done?'done':''}" onclick="openSpotDetail(${s.id})" title="${s.name}">
+    return `<div class="pp-stamp ${done?'done':''}" onclick="openSpotDetail(${s.id})" title="${koData(s.name)}">
       <div class="pp-stamp-emoji" style="${done?'':'opacity:.25'}">${s.emoji}</div>
       ${done?`<div class="pp-stamp-check" style="background:${tc}">✓</div>`:''}
     </div>`;
@@ -3505,7 +3505,7 @@ function fireArrivalAlert(spot){
   el.innerHTML=`<div class="arr-ping" style="--c:${tc}"><span></span><span></span>${spot.emoji}</div>
     <div class="arr-info">
       <div class="arr-title">${t('arrival_title')}</div>
-      <div class="arr-name">${spot.name} · ${meters}m</div>
+      <div class="arr-name">${koData(spot.name)} · ${meters}m</div>
     </div>
     <button class="arr-go" style="background:${tc}" onclick="arrivalGo(${spot.id})">${t('arrival_go')}</button>
     <button class="arr-x" onclick="dismissArrival()">×</button>`;
@@ -3591,7 +3591,8 @@ const I18N={
     spots_label:'Spots',points_label:'Points',duration_label:'Duration',spot_route:'Spot Route',navigate:'Navigate',completion_reward:'Completion Reward',
     ob_skip:'Skip',ob_inbound_badge:'You\'re in Korea',ob_lang_title:'Welcome to <em>Seoul</em>',ob_lang_sub:'Pick your language — change it anytime from the menu',ob_country_title:'Which country<br>will you <em>explore?</em>',ob_country_sub:'Pick a country to reveal its hidden spots and tours',ob_city_title:'Which city<br>will you <em>explore?</em>',ob_city_sub:'We\'ll prepare spots, tours & quests for your city',ob_interest_title:'What kind of<br><em>adventure?</em>',ob_interest_sub:'We\'ll surface matching missions first',ob_next:'Next →',ob_start:'Start exploring! 🚀',
     int_history:'History & Culture',int_history_sub:'Heritage · Museums',int_food:'Food Tour',int_food_sub:'Local eats · Markets',int_kids:'Kids Quest',int_kids_sub:'Family · Children',int_trend:'Trending Spots',int_trend_sub:'Insta · Hot places',
-    coming_soon:'Coming soon',current_label:'Current ✓',change_city:'Change →',more_cities:'🌏 More Cities',more_cities_sub:"Your adventure doesn't end here.",stamp_title:'🏆 Today\'s Stamp Card',stamp_sub:'Collect 5 to earn a special reward!',gallery_scan_title:'Scan an Artifact',gallery_scan_sub:'Point camera — Gemini analyzes instantly',art_notes:'🎨 Art Notes',art_notes_sub:'Gallery AI analysis records',switched_to:'Switched to {city} mode!',lang_changed:'Language set to English',foryou_title:'For You · Nearby',why_close_taste:'Right by you & your vibe',why_close:'Just steps away',why_taste:'Matches your taste',why_popular:'Trending now',pref_title:'Tune your recommendations',pref_updated:'Recommendations updated!',share_achievement:'Share achievement',share_conquered:'I conquered',share_now:'Share now',share_later:'Maybe later',share_copied:'Copied to clipboard!',passport_title:'Passport',passport_complete:'All spots conquered — Master Explorer!',arrival_title:'📍 Spot nearby!',arrival_go:'View',cat_outdoor_b:'Outdoor',cat_indoor_b:'Indoor',cat_food_b:'Food',m_quiz:'Quiz',m_shake:'Shake',m_touch:'Touch',m_photo:'Photo',m_gps:'GPS',q_shake:'Shake Mission',q_touch:'Touch Mission',q_photo:'Photo Mission',q_quest:'Quest',pts_unit:'pts',min_unit:'min',start_exploring:'Start Exploring',start_quest_cta:'Start Quest',ar_skip:'Can\'t find it? Start quest manually →',ar_scan_arrow:'AR Scan →',view_details_arrow:'View Details →',indoor_spot:'Indoor spot',quests_word:'Quests',coupons_word:'Coupons',active_explorer:'Active Explorer',point_camera_hint:'Point camera at a landmark or exhibit',gps_detected:'GPS detected',cam_auto:'Gemini Vision recognizes the exhibit automatically. No QR code needed.',trig_primary_title:'Arrive, then find the AR marker',trig_primary_desc:'When you reach the spot you\'ll get an alert. Tap Start Quest, then scan your surroundings to find the hidden AR marker.',trig_fallback:'Can\'t find the marker? Tap Start below to begin manually.',food_auto:'Walk close and your coupon is issued automatically.',gps_auto:'Walk close and GPS detects you automatically.',ar_point_artifact:'Point camera at the artifact · Gemini analyzing',ar_recognized_art:'✨ Artifact recognized!',ar_point_landmark:'Point camera at a landmark or exhibit',ar_analyzing:'Gemini Vision analyzing...',ar_recognized:'✓ Recognized!',gps_auto_detect:'GPS auto-detect',quests_completed:'quests completed',active_explorer_t:'Active Explorer',you_label:'You',lvl_1:'Curious Wanderer',lvl_2:'Street Explorer',lvl_3:'City Adventurer',lvl_4:'Heritage Hunter',lvl_5:'Master Explorer',lvl_next:'to next level',lvl_max:'Top tier reached!',tier_label:'Explorer Level',free_badge:'FREE',premium_badge:'PASS',locked_premium:'City Pass unlocks this',unlock_all:'Unlock all spots & tours',docu_title:'My Travel Story',docu_sub:'Your journey, auto-woven into a keepsake',docu_btn:'View My Story',docu_empty:'Complete quests to build your travel story',docu_visited:'Visited',docu_points:'Points earned',docu_share:'Share my story',rewards_internal:'Explorer Rewards',coupons_soon:'Partner coupons coming soon',coupons_soon_sub:'We\'re partnering with local cafés, shops & museums. For now, earn badges, levels & exclusive content!',unlock_content:'Unlock Bonus Content',unlock_content_sub:'Reach the points goal to reveal hidden spots & insider tips',unlocked:'Unlocked',locked:'Locked',q_quiz:'Quiz Mission',intent_explore:'Explore',intent_photo:'Photo',intent_discover:'Discover',intent_shop:'K-Shopping',intent_food:'Foodie',flagship_pilot:'Pilot SKU',reward_on_clear:'Complete to earn',reward_badge_generic:'Explorer Badge + points',reward_spot_tag:'Reward Spot',show_voucher:'Show Voucher',tour_complete_title:'Tour Complete!',reward_unlocked:'🎁 Hidden reward unlocked',find_on_map:'📍 Find it on the map',show_voucher_now:'🎟️ Show voucher now',later:'Later',voucher_hint:'Show this barcode in-store to redeem',tour_all_clear:'All spots cleared!',tour_progress:'Tour progress',tour_reward_ready:'Reward ready — finish to claim your gift!',tour_clear_all_for_reward:'Clear every spot to unlock a hidden reward',reward_earned:'Reward earned',audio_intro_title:'Audio intro',audio_playing:'Playing…',audio_intro_lead:'Your mission:',skip_photo:'Complete without photo',album_title:'Mission Album',album_empty:'Complete photo missions to fill your travel diary 📸',album_count:'photos',photo_framed:'Framed',photo_original:'Original',portrait_note:'Others may appear in your photo — please be considerate when sharing.',share_fallback:'Image saved & caption copied — post it on Instagram/TikTok!',onsite_title:'The answer is on-site.',onsite_desc:'No AR needed — every clue is on a real sign, plaque or menu in front of you. Being there is how you unlock it.',free_taster:'Free taster',in_pass:'In pass',pw_sub:'Full missions · AI guide · all spots unlocked',pw_beta_strong:'Early access',pw_beta_rest:'Launching soon — reserve your spot',pw_ask:'Which would you actually pay for? Tap it.',pw_cta:'Notify me at launch',pw_fine:'No charge now · We\'ll email you when it goes live',pw_signal_toast:'Thanks! You\'re on the early-access list',pw_day:'24 Hours',pw_day_label:'Day Pass',pw_week:'7 Days',pw_week_label:'City Pass',pw_month:'30 Days',pw_month_label:'Multi-City',pw_feat1:'All Seoul missions unlocked',pw_feat2:'AI guide content for every spot',pw_feat3:'Themed tour routes & rewards',pw_feat4:'6 languages + Kids Mode'
+    coming_soon:'Coming soon',current_label:'Current ✓',change_city:'Change →',more_cities:'🌏 More Cities',more_cities_sub:"Your adventure doesn't end here.",stamp_title:'🏆 Today\'s Stamp Card',stamp_sub:'Collect 5 to earn a special reward!',gallery_scan_title:'Scan an Artifact',gallery_scan_sub:'Point camera — Gemini analyzes instantly',art_notes:'🎨 Art Notes',art_notes_sub:'Gallery AI analysis records',switched_to:'Switched to {city} mode!',lang_changed:'Language set to English',foryou_title:'For You · Nearby',why_close_taste:'Right by you & your vibe',why_close:'Just steps away',why_taste:'Matches your taste',why_popular:'Trending now',pref_title:'Tune your recommendations',pref_updated:'Recommendations updated!',share_achievement:'Share achievement',share_conquered:'I conquered',share_now:'Share now',share_later:'Maybe later',share_copied:'Copied to clipboard!',passport_title:'Passport',passport_complete:'All spots conquered — Master Explorer!',arrival_title:'📍 Spot nearby!',arrival_go:'View',cat_outdoor_b:'Outdoor',cat_indoor_b:'Indoor',cat_food_b:'Food',m_quiz:'Quiz',m_shake:'Shake',m_touch:'Touch',m_photo:'Photo',m_gps:'GPS',q_shake:'Shake Mission',q_touch:'Touch Mission',q_photo:'Photo Mission',q_quest:'Quest',pts_unit:'pts',min_unit:'min',start_exploring:'Start Exploring',start_quest_cta:'Start Quest',ar_skip:'Can\'t find it? Start quest manually →',ar_scan_arrow:'AR Scan →',view_details_arrow:'View Details →',indoor_spot:'Indoor spot',quests_word:'Quests',coupons_word:'Coupons',active_explorer:'Active Explorer',point_camera_hint:'Point camera at a landmark or exhibit',gps_detected:'GPS detected',cam_auto:'Gemini Vision recognizes the exhibit automatically. No QR code needed.',trig_primary_title:'Arrive, then find the AR marker',trig_primary_desc:'When you reach the spot you\'ll get an alert. Tap Start Quest, then scan your surroundings to find the hidden AR marker.',trig_fallback:'Can\'t find the marker? Tap Start below to begin manually.',food_auto:'Walk close and your coupon is issued automatically.',gps_auto:'Walk close and GPS detects you automatically.',ar_point_artifact:'Point camera at the artifact · Gemini analyzing',ar_recognized_art:'✨ Artifact recognized!',ar_point_landmark:'Point camera at a landmark or exhibit',ar_analyzing:'Gemini Vision analyzing...',ar_recognized:'✓ Recognized!',gps_auto_detect:'GPS auto-detect',quests_completed:'quests completed',active_explorer_t:'Active Explorer',you_label:'You',lvl_1:'Curious Wanderer',lvl_2:'Street Explorer',lvl_3:'City Adventurer',lvl_4:'Heritage Hunter',lvl_5:'Master Explorer',lvl_next:'to next level',lvl_max:'Top tier reached!',tier_label:'Explorer Level',free_badge:'FREE',premium_badge:'PASS',locked_premium:'City Pass unlocks this',unlock_all:'Unlock all spots & tours',docu_title:'My Travel Story',docu_sub:'Your journey, auto-woven into a keepsake',docu_btn:'View My Story',docu_empty:'Complete quests to build your travel story',docu_visited:'Visited',docu_points:'Points earned',docu_share:'Share my story',rewards_internal:'Explorer Rewards',coupons_soon:'Partner coupons coming soon',coupons_soon_sub:'We\'re partnering with local cafés, shops & museums. For now, earn badges, levels & exclusive content!',unlock_content:'Unlock Bonus Content',unlock_content_sub:'Reach the points goal to reveal hidden spots & insider tips',unlocked:'Unlocked',locked:'Locked',q_quiz:'Quiz Mission',intent_explore:'Explore',intent_photo:'Photo',intent_discover:'Discover',intent_shop:'K-Shopping',intent_food:'Foodie',flagship_pilot:'Pilot SKU',reward_on_clear:'Complete to earn',reward_badge_generic:'Explorer Badge + points',reward_spot_tag:'Reward Spot',show_voucher:'Show Voucher',tour_complete_title:'Tour Complete!',reward_unlocked:'🎁 Hidden reward unlocked',find_on_map:'📍 Find it on the map',show_voucher_now:'🎟️ Show voucher now',later:'Later',voucher_hint:'Show this barcode in-store to redeem',tour_all_clear:'All spots cleared!',tour_progress:'Tour progress',tour_reward_ready:'Reward ready — finish to claim your gift!',tour_clear_all_for_reward:'Clear every spot to unlock a hidden reward',reward_earned:'Reward earned',audio_intro_title:'Audio intro',audio_playing:'Playing…',audio_intro_lead:'Your mission:',skip_photo:'Complete without photo',album_title:'Mission Album',album_empty:'Complete photo missions to fill your travel diary 📸',album_count:'photos',photo_framed:'Framed',photo_original:'Original',portrait_note:'Others may appear in your photo — please be considerate when sharing.',share_fallback:'Image saved & caption copied — post it on Instagram/TikTok!',onsite_title:'The answer is on-site.',onsite_desc:'No AR needed — every clue is on a real sign, plaque or menu in front of you. Being there is how you unlock it.',free_taster:'Free taster',in_pass:'In pass',pw_sub:'Full missions · AI guide · all spots unlocked',pw_beta_strong:'Early access',pw_beta_rest:'Launching soon — reserve your spot',pw_ask:'Which would you actually pay for? Tap it.',pw_cta:'Notify me at launch',pw_fine:'No charge now · We\'ll email you when it goes live',pw_signal_toast:'Thanks! You\'re on the early-access list',pw_day:'24 Hours',pw_day_label:'Day Pass',pw_week:'7 Days',pw_week_label:'City Pass',pw_month:'30 Days',pw_month_label:'Multi-City',pw_feat1:'All Seoul missions unlocked',pw_feat2:'AI guide content for every spot',pw_feat3:'Themed tour routes & rewards',pw_feat4:'6 languages + Kids Mode',
+    rs_starting_point:'Starting point',rs_min_from_prev:'min from previous spot',pts_total_prefix:'Total',pts_short:'pts'
   },
   KO:{
     tab_home:'홈',tab_map:'지도',tab_scan:'스캔',tab_tours:'투어',tab_kids:'키즈',tab_rewards:'리워드',
@@ -3613,7 +3614,8 @@ const I18N={
     spots_label:'스폿',points_label:'포인트',duration_label:'소요',spot_route:'스폿 루트',navigate:'길찾기',completion_reward:'완료 리워드',
     ob_skip:'건너뛰기',ob_inbound_badge:'한국에 오신 걸 환영해요',ob_lang_title:'<em>서울</em>에 오신 것을<br>환영합니다',ob_lang_sub:'언어를 선택하세요 — 메뉴에서 언제든 변경 가능',ob_country_title:'어느 나라를<br><em>탐험</em>할까요?',ob_country_sub:'국가를 선택하면 숨겨진 스폿과 투어를 보여드립니다',ob_city_title:'어떤 도시를<br><em>탐험</em>할까요?',ob_city_sub:'도시에 맞는 스폿·투어·퀘스트를 준비해드립니다',ob_interest_title:'어떤 탐험을<br><em>원하나요?</em>',ob_interest_sub:'관심사에 맞는 미션을 먼저 보여드립니다',ob_next:'다음 →',ob_start:'탐험 시작! 🚀',
     int_history:'역사 & 문화',int_history_sub:'유적지 · 박물관',int_food:'미식 투어',int_food_sub:'로컬 맛집 · 마켓',int_kids:'키즈 퀘스트',int_kids_sub:'어린이 · 가족',int_trend:'트렌드 스폿',int_trend_sub:'인스타 · 힙플레이스',
-    coming_soon:'준비 중',current_label:'현재 ✓',change_city:'변경 →',more_cities:'🌏 다른 도시 탐험',more_cities_sub:'탐험은 여기서 끝나지 않습니다.',stamp_title:'🏆 오늘의 스탬프 카드',stamp_sub:'5개 모으면 특별 리워드 획득!',gallery_scan_title:'유물 스캔하기',gallery_scan_sub:'카메라를 비추면 — Gemini가 즉시 분석합니다',art_notes:'🎨 아트 노트',art_notes_sub:'갤러리 AI 분석 기록',switched_to:'{city} 탐험 모드로 전환되었습니다!',lang_changed:'언어가 한국어로 설정되었습니다',foryou_title:'맞춤 추천 · 내 주변',why_close_taste:'가깝고 취향에 딱',why_close:'바로 근처',why_taste:'취향에 맞아요',why_popular:'지금 인기',pref_title:'추천 취향 설정',pref_updated:'추천이 업데이트됐어요!',share_achievement:'성과 공유하기',share_conquered:'내가 정복한 곳',share_now:'지금 공유',share_later:'나중에',share_copied:'클립보드에 복사됐어요!',passport_title:'여권',passport_complete:'모든 스폿 정복 — 마스터 탐험가!',arrival_title:'📍 근처에 스폿이 있어요!',arrival_go:'보기',cat_outdoor_b:'야외',cat_indoor_b:'실내',cat_food_b:'맛집',m_quiz:'퀴즈',m_shake:'흔들기',m_touch:'터치',m_photo:'사진',m_gps:'GPS',q_shake:'흔들기 미션',q_touch:'터치 미션',q_photo:'사진 미션',q_quest:'퀘스트',pts_unit:'포인트',min_unit:'분',start_exploring:'탐험 시작',start_quest_cta:'퀘스트 시작',ar_skip:'못 찾으시겠나요? 수동으로 퀘스트 시작 →',ar_scan_arrow:'AR 스캔 →',view_details_arrow:'상세 보기 →',indoor_spot:'실내 스폿',quests_word:'퀘스트',coupons_word:'쿠폰',active_explorer:'활동 탐험가',point_camera_hint:'랜드마크나 전시물에 카메라를 비추세요',gps_detected:'GPS 감지됨',cam_auto:'Gemini Vision이 전시물을 자동 인식합니다. QR 코드 불필요.',trig_primary_title:'도착하면 AR 마커를 찾으세요',trig_primary_desc:'스폿에 도착하면 알림이 울립니다. 퀘스트 시작을 누른 뒤 주변을 비추면 숨겨진 AR 마커가 나타납니다.',trig_fallback:'마커를 못 찾겠나요? 아래 시작 버튼으로 수동 시작.',food_auto:'가까이 가면 쿠폰이 자동 발급됩니다.',gps_auto:'가까이 가면 GPS가 자동 감지합니다.',ar_point_artifact:'유물에 카메라를 비추세요 · Gemini 분석 중',ar_recognized_art:'✨ 유물 인식 완료!',ar_point_landmark:'랜드마크나 전시물에 카메라를 비추세요',ar_analyzing:'Gemini Vision 분석 중...',ar_recognized:'✓ 인식 완료!',gps_auto_detect:'GPS 자동 감지',quests_completed:'퀘스트 완료',active_explorer_t:'활동 탐험가',you_label:'나',lvl_1:'호기심 여행자',lvl_2:'거리 탐험가',lvl_3:'도시 모험가',lvl_4:'헤리티지 헌터',lvl_5:'마스터 탐험가',lvl_next:'다음 레벨까지',lvl_max:'최고 등급 달성!',tier_label:'탐험가 레벨',free_badge:'무료',premium_badge:'패스',locked_premium:'시티 패스로 해금',unlock_all:'모든 스폿과 투어 해금',docu_title:'나의 여행 스토리',docu_sub:'당신의 여정이 기념품으로 자동 완성됩니다',docu_btn:'내 스토리 보기',docu_empty:'퀘스트를 완료해 여행 스토리를 만들어보세요',docu_visited:'방문',docu_points:'획득 포인트',docu_share:'내 스토리 공유',rewards_internal:'탐험가 리워드',coupons_soon:'제휴 쿠폰 준비 중',coupons_soon_sub:'현지 카페·상점·박물관과 제휴를 준비 중입니다. 지금은 배지·레벨·전용 콘텐츠를 모아보세요!',unlock_content:'보너스 콘텐츠 해금',unlock_content_sub:'포인트 목표를 달성하면 숨겨진 스폿과 현지 팁이 공개됩니다',unlocked:'해금됨',locked:'잠김',q_quiz:'퀴즈 미션',intent_explore:'놀기',intent_photo:'인생샷',intent_discover:'찾기',intent_shop:'K-쇼핑',intent_food:'노포',flagship_pilot:'파일럿 상품',reward_on_clear:'완료 시 획득',reward_badge_generic:'탐험가 배지 + 포인트',reward_spot_tag:'보상 스폿',show_voucher:'바우처 보기',tour_complete_title:'투어 완주!',reward_unlocked:'🎁 숨겨진 보상 해제',find_on_map:'📍 지도에서 찾기',show_voucher_now:'🎟️ 지금 바우처 보기',later:'나중에',voucher_hint:'매장에서 이 바코드를 제시하세요',tour_all_clear:'모든 스폿 클리어!',tour_progress:'투어 진행도',tour_reward_ready:'보상 준비됨 — 완주하고 선물을 받으세요!',tour_clear_all_for_reward:'모든 스폿을 클리어하면 숨겨진 보상 해제',reward_earned:'획득한 보상',audio_intro_title:'오디오 소개',audio_playing:'재생 중…',audio_intro_lead:'미션 안내:',skip_photo:'사진 없이 완료',album_title:'미션 앨범',album_empty:'포토 미션을 완료해 여행 일기를 채워보세요 📸',album_count:'장',photo_framed:'프레임',photo_original:'원본',portrait_note:'사진에 타인이 찍힐 수 있어요 — 공유 시 배려해주세요.',share_fallback:'이미지 저장 & 캡션 복사됨 — 인스타/틱톡에 올려보세요!',onsite_title:'정답은 현장에 있어요.',onsite_desc:'AR 필요 없음 — 모든 단서는 눈앞의 실제 간판·명판·메뉴에 있습니다. 그곳에 있어야만 풀립니다.',free_taster:'무료 맛보기',in_pass:'패스 포함',pw_sub:'전체 미션 · AI 가이드 · 모든 스폿 해금',pw_beta_strong:'얼리 액세스',pw_beta_rest:'곧 출시 — 미리 등록하세요',pw_ask:'실제로 결제하실 플랜을 눌러주세요.',pw_cta:'출시 시 알림 받기',pw_fine:'지금 결제 없음 · 출시되면 이메일로 알려드려요',pw_signal_toast:'감사합니다! 얼리 액세스 명단에 등록됐어요',pw_day:'24시간',pw_day_label:'데이 패스',pw_week:'7일',pw_week_label:'시티 패스',pw_month:'30일',pw_month_label:'멀티시티',pw_feat1:'서울 전체 미션 해금',pw_feat2:'모든 스폿의 AI 가이드 콘텐츠',pw_feat3:'테마 투어 코스 & 리워드',pw_feat4:'6개 언어 + 키즈 모드'
+    coming_soon:'준비 중',current_label:'현재 ✓',change_city:'변경 →',more_cities:'🌏 다른 도시 탐험',more_cities_sub:'탐험은 여기서 끝나지 않습니다.',stamp_title:'🏆 오늘의 스탬프 카드',stamp_sub:'5개 모으면 특별 리워드 획득!',gallery_scan_title:'유물 스캔하기',gallery_scan_sub:'카메라를 비추면 — Gemini가 즉시 분석합니다',art_notes:'🎨 아트 노트',art_notes_sub:'갤러리 AI 분석 기록',switched_to:'{city} 탐험 모드로 전환되었습니다!',lang_changed:'언어가 한국어로 설정되었습니다',foryou_title:'맞춤 추천 · 내 주변',why_close_taste:'가깝고 취향에 딱',why_close:'바로 근처',why_taste:'취향에 맞아요',why_popular:'지금 인기',pref_title:'추천 취향 설정',pref_updated:'추천이 업데이트됐어요!',share_achievement:'성과 공유하기',share_conquered:'내가 정복한 곳',share_now:'지금 공유',share_later:'나중에',share_copied:'클립보드에 복사됐어요!',passport_title:'여권',passport_complete:'모든 스폿 정복 — 마스터 탐험가!',arrival_title:'📍 근처에 스폿이 있어요!',arrival_go:'보기',cat_outdoor_b:'야외',cat_indoor_b:'실내',cat_food_b:'맛집',m_quiz:'퀴즈',m_shake:'흔들기',m_touch:'터치',m_photo:'사진',m_gps:'GPS',q_shake:'흔들기 미션',q_touch:'터치 미션',q_photo:'사진 미션',q_quest:'퀘스트',pts_unit:'포인트',min_unit:'분',start_exploring:'탐험 시작',start_quest_cta:'퀘스트 시작',ar_skip:'못 찾으시겠나요? 수동으로 퀘스트 시작 →',ar_scan_arrow:'AR 스캔 →',view_details_arrow:'상세 보기 →',indoor_spot:'실내 스폿',quests_word:'퀘스트',coupons_word:'쿠폰',active_explorer:'활동 탐험가',point_camera_hint:'랜드마크나 전시물에 카메라를 비추세요',gps_detected:'GPS 감지됨',cam_auto:'Gemini Vision이 전시물을 자동 인식합니다. QR 코드 불필요.',trig_primary_title:'도착하면 AR 마커를 찾으세요',trig_primary_desc:'스폿에 도착하면 알림이 울립니다. 퀘스트 시작을 누른 뒤 주변을 비추면 숨겨진 AR 마커가 나타납니다.',trig_fallback:'마커를 못 찾겠나요? 아래 시작 버튼으로 수동 시작.',food_auto:'가까이 가면 쿠폰이 자동 발급됩니다.',gps_auto:'가까이 가면 GPS가 자동 감지합니다.',ar_point_artifact:'유물에 카메라를 비추세요 · Gemini 분석 중',ar_recognized_art:'✨ 유물 인식 완료!',ar_point_landmark:'랜드마크나 전시물에 카메라를 비추세요',ar_analyzing:'Gemini Vision 분석 중...',ar_recognized:'✓ 인식 완료!',gps_auto_detect:'GPS 자동 감지',quests_completed:'퀘스트 완료',active_explorer_t:'활동 탐험가',you_label:'나',lvl_1:'호기심 여행자',lvl_2:'거리 탐험가',lvl_3:'도시 모험가',lvl_4:'헤리티지 헌터',lvl_5:'마스터 탐험가',lvl_next:'다음 레벨까지',lvl_max:'최고 등급 달성!',tier_label:'탐험가 레벨',free_badge:'무료',premium_badge:'패스',locked_premium:'시티 패스로 해금',unlock_all:'모든 스폿과 투어 해금',docu_title:'나의 여행 스토리',docu_sub:'당신의 여정이 기념품으로 자동 완성됩니다',docu_btn:'내 스토리 보기',docu_empty:'퀘스트를 완료해 여행 스토리를 만들어보세요',docu_visited:'방문',docu_points:'획득 포인트',docu_share:'내 스토리 공유',rewards_internal:'탐험가 리워드',coupons_soon:'제휴 쿠폰 준비 중',coupons_soon_sub:'현지 카페·상점·박물관과 제휴를 준비 중입니다. 지금은 배지·레벨·전용 콘텐츠를 모아보세요!',unlock_content:'보너스 콘텐츠 해금',unlock_content_sub:'포인트 목표를 달성하면 숨겨진 스폿과 현지 팁이 공개됩니다',unlocked:'해금됨',locked:'잠김',q_quiz:'퀴즈 미션',intent_explore:'놀기',intent_photo:'인생샷',intent_discover:'찾기',intent_shop:'K-쇼핑',intent_food:'노포',flagship_pilot:'파일럿 상품',reward_on_clear:'완료 시 획득',reward_badge_generic:'탐험가 배지 + 포인트',reward_spot_tag:'보상 스폿',show_voucher:'바우처 보기',tour_complete_title:'투어 완주!',reward_unlocked:'🎁 숨겨진 보상 해제',find_on_map:'📍 지도에서 찾기',show_voucher_now:'🎟️ 지금 바우처 보기',later:'나중에',voucher_hint:'매장에서 이 바코드를 제시하세요',tour_all_clear:'모든 스폿 클리어!',tour_progress:'투어 진행도',tour_reward_ready:'보상 준비됨 — 완주하고 선물을 받으세요!',tour_clear_all_for_reward:'모든 스폿을 클리어하면 숨겨진 보상 해제',reward_earned:'획득한 보상',audio_intro_title:'오디오 소개',audio_playing:'재생 중…',audio_intro_lead:'미션 안내:',skip_photo:'사진 없이 완료',album_title:'미션 앨범',album_empty:'포토 미션을 완료해 여행 일기를 채워보세요 📸',album_count:'장',photo_framed:'프레임',photo_original:'원본',portrait_note:'사진에 타인이 찍힐 수 있어요 — 공유 시 배려해주세요.',share_fallback:'이미지 저장 & 캡션 복사됨 — 인스타/틱톡에 올려보세요!',onsite_title:'정답은 현장에 있어요.',onsite_desc:'AR 필요 없음 — 모든 단서는 눈앞의 실제 간판·명판·메뉴에 있습니다. 그곳에 있어야만 풀립니다.',free_taster:'무료 맛보기',in_pass:'패스 포함',pw_sub:'전체 미션 · AI 가이드 · 모든 스폿 해금',pw_beta_strong:'얼리 액세스',pw_beta_rest:'곧 출시 — 미리 등록하세요',pw_ask:'실제로 결제하실 플랜을 눌러주세요.',pw_cta:'출시 시 알림 받기',pw_fine:'지금 결제 없음 · 출시되면 이메일로 알려드려요',pw_signal_toast:'감사합니다! 얼리 액세스 명단에 등록됐어요',pw_day:'24시간',pw_day_label:'데이 패스',pw_week:'7일',pw_week_label:'시티 패스',pw_month:'30일',pw_month_label:'멀티시티',pw_feat1:'서울 전체 미션 해금',pw_feat2:'모든 스폿의 AI 가이드 콘텐츠',pw_feat3:'테마 투어 코스 & 리워드',pw_feat4:'6개 언어 + 키즈 모드',
+    rs_starting_point:'출발 지점',rs_min_from_prev:'분 (이전 스폿에서)',pts_total_prefix:'총',pts_short:'포인트'
   },
   JA:{
     tab_home:'ホーム',tab_map:'マップ',tab_scan:'スキャン',tab_tours:'ツアー',tab_kids:'キッズ',tab_rewards:'特典',
@@ -3706,6 +3708,183 @@ const I18N={
 };
 
 
+/* ── Korean content dictionary (data-level i18n) ──
+   Maps the English data strings to Korean. Used at render
+   time when currentLang==='KO'. Proper nouns/names kept as-is. */
+var KO_DATA={
+// ── spot names ──
+"Tongin Market":"통인시장","Suseong-dong Valley":"수성동 계곡","Bukchon Hanok Village":"북촌 한옥마을",
+"The Brass-Coin Lunchbox":"엽전 도시락","Daeo Bookshop":"대오서점","The Oldest Pages in Seoul":"서울에서 가장 오래된 책방",
+"Bak Noksu House":"박노수 가옥","The Painter's Gate":"화가의 문","Recreate the 1751 Painting":"1751년 그림 재현하기",
+"Sejong Village Food Street":"세종마을 음식문화거리","Kalguksu":"칼국수","Mung-bean Jeon":"빈대떡","Makgeolli":"막걸리",
+"Taste of Seochon":"서촌의 맛","The Bukchon Money Shot":"북촌 인생샷","Baek In-je House":"백인제 가옥","Courtyard Composition":"안뜰 구도 잡기",
+"Euljiro Nogari Alley":"을지로 노가리 골목","Eulji Myeonok":"을지면옥","Decades in a Bowl":"세월이 담긴 한 그릇","The Insider Order":"현지인의 주문법",
+"Nogari Alley":"노가리 골목","Yangmiok":"양미옥","Myeongdong Street Food":"명동 길거리 음식","Myeongdong's viral snack":"명동의 인기 간식",
+"Myeongdong Beauty Street":"명동 뷰티 거리","Olive Young Flagship":"올리브영 플래그십","The Staff-Pick Haul":"직원 추천 쇼핑",
+"Korea-Only Limited Item":"한국 한정 아이템","The Limited Drop":"한정판 발견","Seongsu Cafe Street":"성수동 카페거리",
+"Seoul Forest":"서울숲","Find the Hidden Sculpture":"숨은 조형물 찾기","Samcheong-dong Street":"삼청동 거리","Gallery Street Portrait":"갤러리 거리 인증샷",
+"Under Stand Avenue":"언더스탠드에비뉴","Insadong Hidden Teahouse":"인사동 숨은 찻집","Gyeongbokgung Back Gate":"경복궁 후문",
+"Gyeongbokgung Guard Adventure":"경복궁 수문장 어드벤처","Ancient Star Counter":"옛 천문 관측소","Count the Stones":"돌 세기",
+"Bukchon Secret Viewpoint":"북촌 비밀 전망대","Myeongdong Street Food ":"명동 길거리 음식",
+"Bersi Village":"베르시 마을","Unknown spot":"미상 스폿",
+// ── tour course names ──
+"Seochon in 1 Hour, Done Right":"서촌 1시간, 제대로","Conquer Euljiro's Old Eateries":"을지로 노포 정복",
+"Bukchon: Nail Every Photo Spot":"북촌: 모든 포토스폿 정복","Myeongdong: K-Beauty Limited Haul":"명동: K-뷰티 한정판 쇼핑",
+"Seongsu: Find the Hidden Spots":"성수동: 숨은 스폿 찾기","Bukchon Alley Treasure Hunt":"북촌 골목 보물찾기",
+"Gyeongbokgung Guard Adventure ":"경복궁 수문장 어드벤처","K-Pop Dance Challenge!":"K-팝 댄스 챌린지!",
+"Temple Dragon Hunt":"궁궐 용 찾기","Market Food Stamp Rally":"시장 먹거리 스탬프 랠리","Street Food Crawl":"길거리 음식 투어",
+"Factory-to-Cafe Hunt":"공장-카페 탐험",
+// ── tour metas / time ──
+"Seochon · Yeopjeon Market":"서촌 · 엽전시장","Inwangsan · Jeong Seon View":"인왕산 · 정선의 풍경","600 Years of Hanok":"600년의 한옥",
+"~1 hour":"약 1시간","~1.5 hours":"약 1.5시간","~2 hours":"약 2시간","1h":"1시간","1.5h":"1.5시간","2h":"2시간",
+"15 min":"15분","20 min":"20분","25 min":"25분","30 min":"30분",
+// ── categories / tags ──
+"Tourist Attraction":"관광 명소","Restaurant":"음식점","Café":"카페","Gift Shop":"기념품점","Film Location":"촬영지",
+"Photo Spot":"포토 스폿","Activity & Experience":"액티비티 & 체험","Nightlife & Culture":"나이트라이프 & 문화",
+"Palace, temple, park, fortress":"궁궐·사찰·공원·성곽","K-drama or K-movie filming site":"K-드라마·K-영화 촬영지",
+"Instagram spot, viewpoint":"인스타 스폿·전망대","Korean food, BBQ, noodles":"한식·바비큐·면요리",
+"Coffee, dessert, tea house":"커피·디저트·찻집","Souvenirs, traditional crafts":"기념품·전통 공예",
+"Bar, club, traditional performance":"바·클럽·전통 공연","Cooking class, craft workshop":"쿠킹 클래스·공예 워크숍",
+// ── menu items ──
+"Hand-cut noodle soup, neighborhood favorite":"동네에서 사랑받는 손칼국수","Crispy savory pancake":"바삭한 부침개",
+"Traditional rice wine":"전통 막걸리","Modern rice-cake dessert":"모던 떡 디저트","Sweet egg bread":"달콤한 계란빵",
+"Gyeran-ppang":"계란빵","Tteokbokki":"떡볶이","Spicy rice cakes, the classic":"매콤한 떡볶이, 클래식",
+"Tteok Cake":"떡케이크","Grilled Lobster Cheese":"치즈 랍스터 구이","Hand-drip Coffee":"핸드드립 커피",
+"From a roastery in a converted hanok":"한옥을 개조한 로스터리에서","Mung-bean Jeon":"빈대떡",
+// ── missions / mission titles ──
+"Order Like a Local":"현지인처럼 주문하기","The Insider Order":"현지인의 주문법",
+"Brass Coin Mystery!":"엽전의 비밀!","Dragon Hunt!":"용을 찾아라!","Dragon Quiz":"용 퀴즈","Dragon Photo":"용 사진","Dragon Spotting":"용 찾기",
+"Space Quiz":"우주 퀴즈","Food Quiz":"음식 퀴즈","Food Photo":"음식 사진","Food Stamp Rally!":"먹거리 스탬프 랠리!",
+"Photo Mission":"사진 미션","Shake Mission":"흔들기 미션","Touch Mission":"터치 미션","Quiz Mission":"퀴즈 미션",
+"Dance Photo":"댄스 사진","Dance Shake":"댄스 흔들기","Observatory Photo":"전망대 사진","Stamp Touch":"스탬프 터치",
+"Spot the Difference":"다른 그림 찾기","Find the Stage":"무대 찾기","Guard Adventure":"수문장 어드벤처",
+"Treasure Hunt!":"보물찾기!","K-Pop Dance Spot":"K-팝 댄스 스폿","Photo Spot":"포토 스폿",
+// ── mission instructions ──
+"Find a dragon carving on the main gate":"정문에서 용 조각을 찾으세요",
+"Find 3 different colored hat guards":"서로 다른 색 모자를 쓴 수문장 3명을 찾으세요",
+"Take a photo with a Joseon royal guard":"조선 수문장과 함께 사진을 찍으세요",
+"Take a photo of your favorite dragon!":"마음에 드는 용을 사진으로 남기세요!",
+"Photo from every angle you can find":"찾을 수 있는 모든 각도에서 사진을 찍으세요",
+"Photo of your first Korean street food!":"첫 한국 길거리 음식을 사진으로!",
+"Find and photograph the blue door!":"파란 문을 찾아 사진을 찍으세요!",
+"Strike your best K-pop pose!":"최고의 K-팝 포즈를 취하세요!",
+"Locate the street performance area":"길거리 공연 구역을 찾으세요",
+"Find the famous Myeongdong busking stage and learn a simple K-pop dance move! Shake your phone to the beat to earn your badge.":"유명한 명동 버스킹 무대를 찾아 간단한 K-팝 댄스를 배워보세요! 비트에 맞춰 폰을 흔들면 배지를 얻어요.",
+"Touch all 3 stalls for stamps":"3개 가판대를 모두 터치해 스탬프를 모으세요",
+"Touch the ancient stone wall — what do you feel?":"옛 돌담을 만져보세요 — 어떤 느낌인가요?",
+"Touch all 3 stalls for stamps ":"3개 가판대를 모두 터치해 스탬프를 모으세요",
+"Try to count the stone layers!":"돌의 층을 세어보세요!",
+"Count the Stones":"돌 세기",
+"What are rice cakes called in Korean?":"한국어로 떡을 뭐라고 부를까요?",
+"What did Silla astronomers observe here?":"신라의 천문학자들은 여기서 무엇을 관측했을까요?",
+"What do Korean dragons symbolize?":"한국의 용은 무엇을 상징할까요?",
+"Find all 5 hidden dragons around Gyeongbokgung Palace! Each dragon teaches you something amazing about Korean royal history.":"경복궁 곳곳에 숨은 5마리의 용을 모두 찾으세요! 각 용은 한국 왕실 역사에 대한 놀라운 이야기를 들려줍니다.",
+"Follow the secret map through Bukchon's tiny alleyways! Shake your phone at each hidden treasure spot to collect stamps.":"비밀 지도를 따라 북촌의 좁은 골목을 누비세요! 숨은 보물 스폿마다 폰을 흔들어 스탬프를 모으세요.",
+"Visit 3 different food stalls at Gwangjang Market and collect your food stamps! Try the bindaetteok and see what Korean kids eat for snacks.":"광장시장에서 서로 다른 먹거리 가판대 3곳을 방문해 먹거리 스탬프를 모으세요! 빈대떡을 맛보고 한국 아이들이 즐기는 간식도 만나보세요.",
+"Tongin Market has a magical brass-coin game! Help count the yeopjeon coins and solve the lunchbox mystery.":"통인시장에는 신기한 엽전 게임이 있어요! 엽전을 세어 도시락의 비밀을 풀어보세요.",
+"Shake to hear the royal bugle call!":"흔들어서 왕실 나팔 소리를 들어보세요!",
+"Shake your phone to the K-pop beat!":"K-팝 비트에 맞춰 폰을 흔드세요!",
+"Find the Hidden Sculpture":"숨은 조형물 찾기",
+"Find the Stage":"무대 찾기",
+// ── stamps / badges (titles) ──
+"TONGIN MASTER":"통인 마스터","SEOCHON EXPLORER":"서촌 탐험가","BUKCHON MASTER":"북촌 마스터",
+// ── intent labels ──
+"explore":"놀기","photo":"인생샷","discover":"찾기","shop":"K-쇼핑","food":"노포","Mission":"미션","Misión":"미션",
+// ── arrival statuses ──
+"You've arrived · coupon ready":"도착 · 쿠폰 준비됨","You've arrived · find the AR marker":"도착 · AR 마커를 찾으세요","You've arrived · scan to find marker":"도착 · 스캔하여 마커 찾기",
+// ── reward strings ──
+"🪙 Tongin Market Badge + yeopjeon lunchbox coupon":"🪙 통인시장 배지 + 엽전 도시락 쿠폰",
+"🧭 Seochon Explorer Badge + Tongin Market yeopjeon coupon":"🧭 서촌 탐험가 배지 + 통인시장 엽전 쿠폰",
+"⛰️ Seochon Explorer Badge + Tongin Market coupon":"⛰️ 서촌 탐험가 배지 + 통인시장 쿠폰",
+"📸 Bukchon Photo Master Badge + craft workshop voucher":"📸 북촌 포토 마스터 배지 + 공예 워크숍 바우처",
+"📸 Bukchon Photo Master Badge":"📸 북촌 포토 마스터 배지",
+"🍜 Euljiro Nopo Conqueror Badge + welcome-drink coupon":"🍜 을지로 노포 정복자 배지 + 웰컴 드링크 쿠폰",
+"🥘 Euljiro Nopo Master Badge + welcome drink":"🥘 을지로 노포 마스터 배지 + 웰컴 드링크",
+"🍢 Myeongdong Foodie Badge + tasting coupon":"🍢 명동 푸디 배지 + 시식 쿠폰",
+"🛍️ K-Beauty Hunter Badge + sample pack coupon":"🛍️ K-뷰티 헌터 배지 + 샘플팩 쿠폰",
+"🔍 Seongsu Insider Badge + café coupon":"🔍 성수 인사이더 배지 + 카페 쿠폰",
+"☕ Samcheong Stroller Badge + café coupon":"☕ 삼청 산책자 배지 + 카페 쿠폰",
+"🌳 Urban Explorer Badge":"🌳 도시 탐험가 배지",
+"🎵 Junior K-Pop Star Badge + Myeongdong snack coupon!":"🎵 주니어 K-팝 스타 배지 + 명동 간식 쿠폰!",
+"🎺 Junior Palace Guard Badge + sticker!":"🎺 주니어 수문장 배지 + 스티커!",
+"🐉 Dragon Hunter Badge + dragon sticker set!":"🐉 드래곤 헌터 배지 + 용 스티커 세트!",
+"🗺️ Hanok Treasure Hunter Badge + stamp card!":"🗺️ 한옥 보물탐험가 배지 + 스탬프 카드!",
+"🥟 Junior Market Explorer Badge + free tteok coupon!":"🥟 주니어 시장 탐험가 배지 + 무료 떡 쿠폰!",
+"🪙 Junior Market Explorer Badge + sticker set!":"🪙 주니어 시장 탐험가 배지 + 스티커 세트!",
+"🍜 Nopo Conqueror Badge":"🍜 노포 정복자 배지","🥘 Seochon Foodie Badge + welcome drink":"🥘 서촌 푸디 배지 + 웰컴 드링크",
+"🏯 Hanok Photographer Badge":"🏯 한옥 포토그래퍼 배지","🖼️ Artist Trail Badge":"🖼️ 아티스트 트레일 배지",
+"📚 Seochon Time-Traveler Badge":"📚 서촌 시간여행자 배지","🍺 Euljiro Local Badge":"🍺 을지로 로컬 배지",
+"💄 K-Beauty Hunter Badge":"💄 K-뷰티 헌터 배지","🛍️ Pop-up Hunter Badge":"🛍️ 팝업 헌터 배지",
+"🏭 Seongsu Insider Badge":"🏭 성수 인사이더 배지","🧴 K-Shopping Pro Badge":"🧴 K-쇼핑 프로 배지",
+"A cozy Seochon soy-candle studio — your Seochon Explorer reward. Show the voucher barcode in-store to claim your gift.":"아늑한 서촌 소이캔들 공방 — 서촌 탐험가 보상이에요. 매장에서 바우처 바코드를 보여주고 선물을 받으세요.",
+// ── reward 'find it' hints ──
+"🪙 Find it: How many brass coins for ₩5,000? Check the exchange booth sign.":"🪙 찾기: ₩5,000은 엽전 몇 개? 환전 부스 안내판을 확인하세요.",
+"🥘 Find it: What decade did they open? The door sign tells you.":"🥘 찾기: 몇 년대에 문을 열었을까요? 문 앞 간판에 답이 있어요.",
+"📖 Find it: What year is painted on the storefront? Read the sign.":"📖 찾기: 가게 외벽에 적힌 연도는? 간판을 읽어보세요.",
+"🖼️ Find it: Match the landscape carved on the gate plaque.":"🖼️ 찾기: 문 명판에 새겨진 풍경과 짝지으세요.",
+"📸 Frame it: Recreate Jeong Seon's 1751 painting from the marked spot.":"📸 구도: 표시된 지점에서 정선의 1751년 그림을 재현하세요.",
+"🍜 Find it: What regulars add to the broth — read the wall.":"🍜 찾기: 단골들이 국물에 더하는 것 — 벽을 읽어보세요.",
+"🍺 Find it: The classic Nogari pairing on the menu board.":"🍺 찾기: 메뉴판에서 노가리의 클래식 짝꿍을 찾으세요.",
+"🍢 Stamp it: Tap each stall you try.":"🍢 스탬프: 맛본 가판대를 각각 탭하세요.",
+"💄 Find it: A Korea-exclusive item with the \"Korea limited\" label.":"💄 찾기: 'Korea limited' 라벨이 붙은 한국 전용 아이템을 찾으세요.",
+"🛍️ Find it: A pop-up exclusive — photograph its price tag.":"🛍️ 찾기: 팝업 한정 상품 — 가격표를 사진으로 찍으세요.",
+"🏭 Find it: A café that kept its original factory machinery.":"🏭 찾기: 옛 공장 기계를 그대로 둔 카페를 찾으세요.",
+"🏯 Frame it: The sarangchae courtyard from the marked corner.":"🏯 구도: 표시된 모서리에서 사랑채 안뜰을 담으세요.",
+"📸 Frame it: Layered rooftops with the skyline behind.":"📸 구도: 스카이라인을 배경으로 겹겹이 쌓인 지붕을 담으세요.",
+"☕ Frame it: Your group at a hidden gallery storefront.":"☕ 구도: 숨은 갤러리 매장 앞에서 일행을 담으세요.",
+"🦌 Find it: The deer enclosure, then tap to unlock the backstory.":"🦌 찾기: 사슴 방사장을 찾고, 탭하여 뒷이야기를 해금하세요.",
+"🧴 Find it: The foreigner best-seller ranking board.":"🧴 찾기: 외국인 베스트셀러 순위판을 찾으세요.",
+// ── descriptions (long) ──
+"A 1941 neighborhood market famous for its \"yeopjeon lunchbox\" — buy brass coins, then fill an empty tray at any stall. The answer to your first mission is on the exchange-booth sign.":"1941년 문을 연 동네 시장으로 '엽전 도시락'으로 유명해요. 엽전을 산 뒤 아무 가판대에서 빈 도시락을 채우세요. 첫 미션의 답은 환전 부스 안내판에 있어요.",
+"A hidden valley below Inwangsan, immortalized in Jeong Seon's 1751 painting. Stand on the marked spot and recreate the centuries-old view.":"인왕산 자락의 숨은 계곡으로, 정선의 1751년 그림에 담겨 영원히 남았어요. 표시된 지점에 서서 수백 년 전의 풍경을 재현해보세요.",
+"600-year-old hanok rooftops between two palaces — Seoul's most photogenic village. The famous Bukchon 8 Views viewpoint is your money shot.":"두 궁궐 사이, 600년 된 한옥 지붕이 펼쳐진 서울에서 가장 사진이 잘 나오는 마을이에요. 유명한 북촌 8경 전망대가 바로 인생샷 포인트예요.",
+"A café and gallery street hugging the palace wall. Come close for an auto café coupon, then frame your group at a hidden gallery storefront.":"궁궐 담장을 따라 이어지는 카페·갤러리 거리예요. 가까이 가면 카페 쿠폰이 자동 발급되고, 숨은 갤러리 매장 앞에서 일행 사진을 담아보세요.",
+"A container-built social complex of indie shops and pop-ups. Discover a limited drop and prove you found it.":"컨테이너로 지은 복합 공간으로 독립 상점과 팝업이 가득해요. 한정판을 발견하고 찾았다는 걸 인증하세요.",
+"A grand 1913 hanok estate, one of Bukchon's best-preserved. Frame the sarangchae courtyard from the marked corner.":"북촌에서 가장 잘 보존된 1913년의 웅장한 한옥이에요. 표시된 모서리에서 사랑채 안뜰을 담아보세요.",
+"A huge riverside park with deer, art installations and locals at rest. A hidden sculpture is your discovery target.":"사슴과 예술 설치물, 쉬어가는 사람들로 가득한 거대한 강변 공원이에요. 숨은 조형물이 발견 목표예요.",
+"An old-school galbitang (short-rib soup) house. The opening year is on the door sign — your clue to the conqueror badge.":"오래된 갈비탕 노포예요. 개업 연도가 문 앞 간판에 있어요 — 정복자 배지의 단서예요.",
+"A café and gallery street hugging the palace wall. Come close for an auto café coupon, then frame your group at a hidden gallery storefront. ":"궁궐 담장을 따라 이어지는 카페·갤러리 거리예요.",
+"A 1985 naengmyeon (cold noodle) institution locals queue for. Why it's loved is written on the wall — and there's a secret way to order.":"현지인이 줄 서는 1985년 냉면 명가예요. 사랑받는 이유가 벽에 적혀 있고, 주문에는 숨은 비법이 있어요.",
+"A 1930s painter's villa blending hanok and Western styles, now a public museum. A landscape is carved on the gate plaque — match it to complete the mission.":"한옥과 서양식이 어우러진 1930년대 화가의 별장으로, 지금은 공공 미술관이에요. 문 명판에 풍경이 새겨져 있어요 — 짝을 맞춰 미션을 완료하세요.",
+"Korea's most famous street-food alley. Walk close and a tasting coupon is issued automatically.":"한국에서 가장 유명한 길거리 음식 골목이에요. 가까이 가면 시식 쿠폰이 자동 발급돼요.",
+"The mega health-and-beauty store tourists fly home with suitcases full of. Find the staff-pick wall to complete the haul.":"여행객들이 캐리어 가득 사가는 대형 헬스&뷰티 매장이에요. 직원 추천 코너를 찾아 쇼핑을 완성하세요.",
+"K-beauty's flagship strip — every brand's mothership, full of Korea-only releases. Your mission: find a limited edition that doesn't ship abroad.":"K-뷰티 플래그십이 모인 거리 — 모든 브랜드의 본점으로 한국 전용 제품이 가득해요. 미션: 해외 배송이 안 되는 한정판을 찾으세요.",
+"The \"Brooklyn of Seoul\": old factories reborn as cafés, concept stores and pop-ups. A treasure hunt for the hippest spots hiding behind unmarked doors.":"'서울의 브루클린' — 옛 공장이 카페·콘셉트 스토어·팝업으로 다시 태어났어요. 간판 없는 문 뒤에 숨은 가장 힙한 곳을 찾는 보물찾기예요.",
+"\"Brooklyn of Seoul\" — old shoe factories reborn as cafés and concept stores. The hippest finds hide behind unmarked doors.":"'서울의 브루클린' — 옛 신발 공장이 카페와 콘셉트 스토어로 다시 태어났어요. 가장 힙한 발견은 간판 없는 문 뒤에 숨어 있어요.",
+"A 1930s painter's hanok villa, now a museum, where Korean and Western architecture meet.":"한국과 서양 건축이 만나는, 지금은 미술관이 된 1930년대 화가의 한옥 별장이에요.",
+// ── tour descriptions ──
+"West of Gyeongbokgung lies Seochon — once home to Joseon artisans, later to painters and poets. One focused hour of alley mysteries: every answer is hidden on a real sign, plaque or menu right in front of you. No AR required.":"경복궁 서쪽에 자리한 서촌 — 한때 조선의 장인들이, 후엔 화가와 시인들이 살던 동네예요. 골목의 수수께끼로 채운 집중된 1시간: 모든 답은 눈앞의 실제 간판·명판·메뉴에 숨어 있어요. AR은 필요 없어요.",
+"Euljiro's decades-old eateries don't go out of style — that's why they're perfect to curate. The stuff a foreigner can't get alone: why each place is loved, and exactly what to order.":"수십 년 된 을지로 노포들은 결코 촌스러워지지 않아요 — 그래서 큐레이션하기에 딱이죠. 외국인 혼자선 알기 어려운 것들: 각 가게가 사랑받는 이유와 정확히 무엇을 주문해야 하는지.",
+"Between Gyeongbokgung and Changdeokgung, Bukchon's packed hanok rooftops make it Seoul's most photogenic village — a photo quest where every shot is a share, and every share earns.":"경복궁과 창덕궁 사이, 빼곡한 한옥 지붕이 펼쳐진 북촌은 서울에서 가장 사진이 잘 나오는 마을이에요 — 모든 컷이 공유가 되고, 모든 공유가 보상이 되는 포토 퀘스트예요.",
+"K-beauty's flagship strip — every brand's mothership, full of Korea-only releases. Your mission: find a limited edition that doesn't ship abroad. ":"K-뷰티 플래그십이 모인 거리예요.",
+"Hunt down the Korea-only K-beauty releases you can't get back home — every find is a verified haul shot. Snacks between stops included.":"본국에선 못 구하는 한국 전용 K-뷰티 제품을 찾아보세요 — 발견할 때마다 인증 쇼핑샷이 남아요. 스폿 사이 간식도 포함이에요.",
+"The \"Brooklyn of Seoul\": old factories reborn as cafés, concept stores and pop-ups. A treasure hunt for the hippest spots hiding behind unmarked doors. ":"'서울의 브루클린' — 옛 공장이 카페·콘셉트 스토어·팝업으로 다시 태어났어요.",
+"Since the 1980s, an alley of dried-pollack-and-draft-beer joints that never went out of style. The set menu is on the board — find it.":"1980년대부터 이어진, 노가리와 생맥주 가게가 늘어선 골목이에요. 세트 메뉴가 안내판에 있어요 — 찾아보세요.",
+// ── short metas ──
+"Yeopjeon lunchbox market · find the answer on-site":"엽전 도시락 시장 · 현장에서 답 찾기",
+"Seoul's oldest bookshop (1951) · on-site clue":"서울에서 가장 오래된 책방(1951) · 현장 단서",
+"1930s painter's hanok villa · on-site clue":"1930년대 화가의 한옥 별장 · 현장 단서",
+"Inwangsan hidden valley · photo finish":"인왕산 숨은 계곡 · 포토 피니시",
+"1913 modern hanok estate · on-site clue":"1913년 근대 한옥 · 현장 단서",
+"Bukchon 8 Views · the money shot":"북촌 8경 · 인생샷",
+"Café & gallery street · photo finish":"카페·갤러리 거리 · 포토 피니시",
+"Old-school galbitang · on-site clue":"오래된 갈비탕 노포 · 현장 단서",
+"1985 naengmyeon institution · insider order":"1985년 냉면 명가 · 현지인 주문법",
+"Since 1980 · order like a local":"1980년부터 · 현지인처럼 주문",
+"Street-food alley · tasting break":"길거리 음식 골목 · 시식 타임",
+"Mega beauty store · on-site clue":"대형 뷰티 매장 · 현장 단서",
+"K-beauty flagships · on-site hunt":"K-뷰티 플래그십 · 현장 탐험",
+"Container pop-up complex · on-site clue":"컨테이너 팝업 복합공간 · 현장 단서",
+"Factory-to-café district · on-site hunt":"공장-카페 거리 · 현장 탐험",
+"Riverside park · hidden target":"강변 공원 · 숨은 목표",
+"Crispy savory pancake":"바삭한 부침개",
+// ── misc ──
+"PlaySpot":"PlaySpot","Mission":"미션",
+"Pilot · Explore":"파일럿 · 놀기","Discover":"찾기","Food":"노포","Photo":"인생샷","K-Shopping":"K-쇼핑","Reward Spot":"보상 스폿",
+"Explore":"놀기"
+};
+function koData(s){ if(typeof currentLang!=='undefined' && currentLang==='KO' && s && KO_DATA[s]) return KO_DATA[s]; return s; }
+
 function t(key){var d=I18N[currentLang]||I18N.EN;var v=(d&&d[key]!=null)?d[key]:(I18N.EN[key]!=null?I18N.EN[key]:key);return (''+v).replace(/\{city\}/g,(typeof cityName==='function'?cityName():''));}
 function applyLang(code){
   if(code)currentLang=code;
@@ -3737,7 +3916,38 @@ function applyLang(code){
   try{if(map){refreshMapSpots();}else{buildDrawerList(SPOTS);}}catch(e){}
   document.querySelectorAll('.sm-lang-pill').forEach(function(p){p.classList.toggle('sel',p.getAttribute('data-lang')===currentLang);});
   document.querySelectorAll('#home-cats .cat-pill').forEach(function(p,i){p.classList.toggle('on',i===0);});
+  try{koReplaceDom();}catch(e){}
 }
+
+/* Replaces visible English data strings with Korean using KO_DATA.
+   Only exact-match text nodes are swapped, so UI labels are untouched.
+   Runs after every render in applyLang; safe to call repeatedly. */
+function koReplaceDom(){
+  if(typeof currentLang==='undefined'||currentLang!=='KO')return;
+  if(typeof KO_DATA==='undefined')return;
+  var root=document.body;
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
+  var nodes=[],n;
+  while(n=walker.nextNode()){nodes.push(n);}
+  nodes.forEach(function(tn){
+    var raw=tn.nodeValue;if(!raw)return;
+    var key=raw.trim();if(!key)return;
+    if(KO_DATA[key]!=null){
+      tn.nodeValue=raw.replace(key,KO_DATA[key]);
+    }
+  });
+}
+/* Auto-run koReplaceDom after key dynamic renders so newly drawn
+   screens (spot detail, route, quest, map) are localized in KO mode. */
+(function(){
+  function wrap(fnName){
+    var orig=window[fnName];
+    if(typeof orig!=='function')return;
+    window[fnName]=function(){ var r=orig.apply(this,arguments); try{koReplaceDom();}catch(e){} return r; };
+  }
+  ['openSpotDetail','openRoute','openQuest','refreshMapSpots','buildHomeList','buildTourPrograms','buildForYou','buildDrawerList'].forEach(wrap);
+})();
+
 function setLang(el,code){currentLang=code;applyLang(code);if(typeof showToast==='function')showToast('🌐','<strong>'+t('lang_changed')+'</strong>');setTimeout(function(){if(typeof closeSM==='function')closeSM();},180);}
 
 function recenter(){if(map){const c=CITIES[activeCity];map.panTo((c&&c.center)||[37.5760,126.9770],{animate:true,duration:.7});}}
@@ -3770,7 +3980,7 @@ function buildKidsList(quests){
       <div style="padding:12px 14px">
         <div style="font-size:13px;color:var(--txt2);line-height:1.55;margin-bottom:10px">${q.desc}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-          ${q.missions.map(m=>`<div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-size:11px;color:var(--txt2);font-weight:600">${m.icon} ${m.title}</div>`).join('')}
+          ${q.missions.map(m=>`<div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-size:11px;color:var(--txt2);font-weight:600">${m.icon} ${koData(m.title)}</div>`).join('')}
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div style="font-size:11px;color:var(--txt3)">🏅 ${q.badge}</div>
@@ -4148,7 +4358,7 @@ function renderCreatorEarnings(b){
         {name:'Gyeongbokgung Back Gate',views:150,sales:2,earn:'₩11,920'},
       ].map(s=>`<div style="background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px">
         <div style="font-size:22px">📍</div>
-        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;color:var(--txt1);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${s.name}</div><div style="font-size:10px;color:var(--txt3)">${s.views} views · ${s.sales} sales</div></div>
+        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;color:var(--txt1);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${koData(s.name)}</div><div style="font-size:10px;color:var(--txt3)">${s.views} views · ${s.sales} sales</div></div>
         <div style="font-size:14px;font-weight:700;color:var(--accent);flex-shrink:0">${s.earn}</div>
       </div>`).join('')}
       <div style="background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:6px">
