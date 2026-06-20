@@ -540,10 +540,10 @@ html,body{height:100%;background:var(--bg0);font-family:'Outfit',sans-serif;over
 .route-body{flex:1;overflow-y:auto;padding:20px 20px 32px}
 .route-hero{border-radius:20px;overflow:hidden;margin-bottom:18px;position:relative;height:140px}
 .route-hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
-.route-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,32,.8) 0%,transparent 60%)}
+.route-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,11,20,.94) 0%,rgba(8,11,20,.55) 45%,rgba(8,11,20,.18) 100%)}
 .route-hero-info{position:absolute;bottom:0;left:0;right:0;padding:14px 16px}
-.route-hero-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
-.route-hero-desc{font-size:13px;color:var(--txt2)}
+.route-hero-tag{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#FFB877;margin-bottom:4px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.route-hero-desc{font-size:13px;color:rgba(255,255,255,.92);line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .route-onsite{background:var(--blue-dim);border:1px solid rgba(91,176,232,.22);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:12px;line-height:1.55;color:var(--txt2)}
 .route-onsite strong{color:var(--blue)}
 .route-steps-title{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-bottom:14px}
@@ -3015,7 +3015,7 @@ function imageToDataURL(img){
   const c=document.createElement('canvas');
   c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;
   c.getContext('2d').drawImage(img,0,0);
-  return c.toDataURL('image/jpeg',0.92);
+  return c.toDataURLT('image/jpeg',0.92);
 }
 // Compose a spot-unique frame over the photo. ratio: 'square'(1:1) | 'story'(9:16).
 // Photo stays the hero; brag band sits at the bottom; PlaySpot mark is a small watermark.
@@ -3060,7 +3060,7 @@ function composeFrame(img,fr,spot,ratio){
   ctx.fillText(wm,cw-pad-wmW,ch-bandH+Math.round(bandH*0.30));
   // thin accent rule above band
   ctx.fillStyle=fr.accent;ctx.fillRect(0,ch-bandH-60,Math.round(cw*0.16),3);
-  return c.toDataURL('image/jpeg',0.92);
+  return c.toDataURLT('image/jpeg',0.92);
 }
 function showSuccess(reward,pts){
   fireConfetti();
@@ -4386,6 +4386,8 @@ function creatorBack(){
 (function(){
   var GCP={prog:null,steps:[],idx:0,points:0,map:null,youMarker:null,destMarker:null,routeLine:null, origin:null, geoWatch:null};
   function $(id){return document.getElementById(id);}
+  // bilingual helper: returns Korean when KO is selected, else English
+  function LT(en,ko){return (typeof currentLang!=='undefined'&&currentLang==='KO')?ko:en;}
 
   function gcpSpeak(t){try{if('speechSynthesis' in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;window.speechSynthesis.speak(u);}}catch(e){}}
   function down(){var s=$('gcp-scroll');if(s)s.scrollTop=s.scrollHeight;}
@@ -4395,14 +4397,14 @@ function creatorBack(){
     var pb=$('gcp-pbar'),pl=$('gcp-plabel');pb.style.display='flex';pl.style.display='flex';
     var n=GCP.steps.length;pb.innerHTML='';
     for(var i=0;i<n;i++){var seg=document.createElement('div');seg.className='gcp-pseg'+(i<stopIdx?' done':i===stopIdx?(phase==='done'?' done':' cur'):'');seg.innerHTML='<span class="fl"></span>';pb.appendChild(seg);}
-    $('gcp-pl-left').textContent='STOP '+Math.min(stopIdx+1,n)+' / '+n;
-    $('gcp-pl-right').innerHTML='<b>'+Math.round(((stopIdx+(phase==='done'?1:0.5))/n)*100)+'%</b> done';
+    $('gcp-pl-left').textContent=LT('STOP ','스폿 ')+Math.min(stopIdx+1,n)+' / '+n;
+    $('gcp-pl-right').innerHTML='<b>'+Math.round(((stopIdx+(phase==='done'?1:0.5))/n)*100)+'%</b> '+LT('done','완료');
   }
   function progBrief(){ // pre-start state, 0% with all segments idle
     var pb=$('gcp-pbar'),pl=$('gcp-plabel');pb.style.display='flex';pl.style.display='flex';
     var n=GCP.steps.length;pb.innerHTML='';
     for(var i=0;i<n;i++){var seg=document.createElement('div');seg.className='gcp-pseg';seg.innerHTML='<span class="fl"></span>';pb.appendChild(seg);}
-    $('gcp-pl-left').textContent=n+' stops';$('gcp-pl-right').innerHTML='<b>Get ready</b>';
+    $('gcp-pl-left').textContent=n+LT(' stops','개 스폿');$('gcp-pl-right').innerHTML='<b>'+LT('Get ready','준비')+'</b>';
   }
   function sys(html){var d=document.createElement('div');d.className='gcp-sys';d.innerHTML=html;$('gcp-thread').appendChild(d);down();}
   function trigger(html){var d=document.createElement('div');d.className='gcp-sys';d.style.cssText='border-color:var(--accent);color:var(--accent2);background:var(--accent-dim);font-weight:800;animation:gcpRise .4s ease';d.innerHTML=html;$('gcp-thread').appendChild(d);down();}
@@ -4414,7 +4416,7 @@ function creatorBack(){
   function hint(t){var p=document.createElement('p');p.className='gcp-hint';p.textContent=t;$('gcp-act').appendChild(p);return p;}
   function hero(img,tag,title,proof){var d=document.createElement('div');d.className='gcp-hero';d.innerHTML='<img src="'+img+'" alt=""><div class="gr"></div><div class="cap"><span class="tg">'+tag+'</span><b>'+title+'</b><span class="pf">🔥 '+proof+'</span></div>';$('gcp-thread').appendChild(d);down();}
   function rwPrev(emoji,title,sub){var d=document.createElement('div');d.className='gcp-rwp';d.innerHTML='<div class="em">'+emoji+'</div><div class="tx"><b>'+title+'</b><span>'+sub+'</span></div>';$('gcp-thread').appendChild(d);down();}
-  function reward(emoji,title,desc,got,cb){var d=document.createElement('div');d.className='gcp-reward';d.innerHTML='<div class="tp">'+emoji+'</div><div class="bd"><h4>'+title+'</h4><p>'+desc+'</p><span class="got">'+got+'</span></div>';$('gcp-thread').appendChild(d);down();clearAct();btn('Continue →','ghost',function(){if(cb)cb();});}
+  function reward(emoji,title,desc,got,cb){var d=document.createElement('div');d.className='gcp-reward';d.innerHTML='<div class="tp">'+emoji+'</div><div class="bd"><h4>'+title+'</h4><p>'+desc+'</p><span class="got">'+got+'</span></div>';$('gcp-thread').appendChild(d);down();clearAct();btn(LT('Continue →','계속 →'),'ghost',function(){if(cb)cb();});}
   // anti-churn hook card: teases what's waiting at the NEXT stop
   function hookCard(nextName,emoji,teaser){var d=document.createElement('div');d.className='gcp-hero';d.style.height='auto';d.innerHTML='<div style="position:relative;padding:14px 15px;background:linear-gradient(135deg,var(--accent-dim),rgba(255,157,77,.03));border:1px solid rgba(255,157,77,.3);border-radius:20px"><div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--accent2);margin-bottom:5px">⏭ UP NEXT · '+nextName+'</div><div style="font-size:14px;font-weight:700;color:var(--txt1);line-height:1.45">'+emoji+' '+teaser+'</div></div>';$('gcp-thread').appendChild(d);down();}
 
@@ -4431,7 +4433,7 @@ function creatorBack(){
     GCP.prog=tp;GCP.steps=steps;GCP.idx=0;setPts(0);
     // simulated current location ~ a few hundred m from the first stop
     GCP.origin={lat:steps[0].lat-0.0042,lng:steps[0].lng-0.0035};
-    $('gcp-botname').textContent='Sora · Guide';$('gcp-botstate').textContent='Online';
+    $('gcp-botname').textContent=LT('Sora · Guide','소라 · 가이드');$('gcp-botstate').textContent=LT('Online','온라인');
     $('gcp').classList.add('show');$('gcp-av').classList.add('live');
     initMiniBar();
     setTimeout(initGcpMap,60);
@@ -4450,28 +4452,28 @@ function creatorBack(){
   function initMiniBar(){
     var mini=$('gcp-mini');
     mini.onclick=function(){
-      showChat();$('gcp-thread').innerHTML='';clearAct();$('gcp-botstate').textContent='● Helping';
-      sys('🧭 Mid-walk help');
-      botSeq(['Lost? No worries 😅','Just follow the orange line to '+$('gcp-mb-nav').textContent.replace(/<[^>]+>/g,'')+'. Snap a photo of a nearby sign if you\'re unsure!'],function(){clearAct();btn('🗺️ Back to map','ghost',function(){showMap();$('gcp-botstate').textContent='● Heading to start';});});
+      showChat();$('gcp-thread').innerHTML='';clearAct();$('gcp-botstate').textContent=LT('● Helping','● 도움 중');
+      sys(LT('🧭 Mid-walk help','🧭 이동 중 도움'));
+      botSeq([LT('Lost? No worries 😅','길 잃었어? 걱정 마 😅'),LT('Just follow the orange line to '+$('gcp-mb-nav').textContent.replace(/<[^>]+>/g,'')+'. Snap a photo of a nearby sign if you\'re unsure!','주황색 선을 따라 '+$('gcp-mb-nav').textContent.replace(/<[^>]+>/g,'')+'로 가면 돼. 헷갈리면 근처 간판을 사진으로 찍어봐!')],function(){clearAct();btn(LT('🗺️ Back to map','🗺️ 지도로 돌아가기'),'ghost',function(){showMap();$('gcp-botstate').textContent=LT('● Heading to start','● 출발 지점으로');});});
     };
   }
 
   /* ───────── STEP 1: COURSE BRIEF ───────── */
   function brief(){
     showChat();$('gcp-thread').innerHTML='';clearAct();
-    progBrief();$('gcp-botstate').textContent='● Briefing';
+    progBrief();$('gcp-botstate').textContent=LT('● Briefing','● 브리핑 중');
     var tp=GCP.prog,n=GCP.steps.length;
-    sys('🎧 '+tp.name);
-    hero(tp.img||'https://picsum.photos/id/1036/400/300','COURSE',tp.name,(tp.intent?tp.intent+' · ':'')+n+' stops · '+(tp.time||tp.duration||''));
+    sys('🎧 '+koData(tp.name));
+    hero(tp.img||'https://picsum.photos/id/1036/400/300',LT('COURSE','코스'),koData(tp.name),(tp.intent?koData(tp.intent)+' · ':'')+n+LT(' stops · ',' 스폿 · ')+(tp.time||tp.duration||''));
     botSeq([
-      'Hey! I\'m Sora, your guide for today 👋',
-      'Here\'s the deal: <b style="color:var(--accent2)">'+n+' stops</b>, and at each one I\'ll pop up with a mini-quest. Clear them all and the reward is yours 🎁',
-      'First things first — let\'s get you to the starting point. Ready?'
+      LT('Hey! I\'m Sora, your guide for today 👋','안녕! 난 오늘 너의 가이드 소라야 👋'),
+      LT('Here\'s the deal: <b style="color:var(--accent2)">'+n+' stops</b>, and at each one I\'ll pop up with a mini-quest. Clear them all and the reward is yours 🎁','이렇게 진행돼: <b style="color:var(--accent2)">'+n+'개 스폿</b>이 있고, 각 스폿마다 내가 나타나서 미니 퀘스트를 줄 거야. 다 클리어하면 보상은 네 거 🎁'),
+      LT('First things first — let\'s get you to the starting point. Ready?','우선 출발 지점부터 가자. 준비됐어?')
     ],function(){
-      rwPrev('🏁','Finish line reward',(tp.reward||'Complete all stops to unlock'));
+      rwPrev('🏁',LT('Finish line reward','완주 보상'),koData(tp.reward||LT('Complete all stops to unlock','모든 스폿을 완료하면 해제')));
       clearAct();
-      btn('🚶 Take me to the start','pri',function(){me('Let\'s go!');travelTo(0,true);});
-      btn('What will I get? 🎁','ghost',function(){me('What will I get?');botSeq(['Good question 😏 Photos you\'ll actually post, a local-only discount, and a badge most tourists never see.','Trust me — worth finishing. Shall we?'],function(){clearAct();btn('🚶 Take me to the start','pri',function(){me('Let\'s go!');travelTo(0,true);});});});
+      btn(LT('🚶 Take me to the start','🚶 출발 지점으로 가기'),'pri',function(){me(LT('Let\'s go!','가자!'));travelTo(0,true);});
+      btn(LT('What will I get? 🎁','뭘 받을 수 있어? 🎁'),'ghost',function(){me(LT('What will I get?','뭘 받을 수 있어?'));botSeq([LT('Good question 😏 Photos you\'ll actually post, a local-only discount, and a badge most tourists never see.','좋은 질문 😏 진짜 올리고 싶어지는 사진, 현지인만 받는 할인, 그리고 대부분의 관광객은 못 보는 배지까지.'),LT('Trust me — worth finishing. Shall we?','믿어봐 — 끝까지 할 가치가 있어. 갈까?')],function(){clearAct();btn(LT('🚶 Take me to the start','🚶 출발 지점으로 가기'),'pri',function(){me(LT('Let\'s go!','가자!'));travelTo(0,true);});});});
     });
   }
 
@@ -4480,26 +4482,26 @@ function creatorBack(){
   function travelTo(targetIdx,toStart){
     var from=toStart?GCP.origin:GCP.steps[targetIdx-1];
     var to=GCP.steps[targetIdx];
-    clearAct();$('gcp-botstate').textContent='● Heading to '+(toStart?'start':'next stop');
+    clearAct();$('gcp-botstate').textContent=LT('● Heading to ','● 이동: ')+(toStart?LT('start','출발 지점'):LT('next stop','다음 스폿'));
     showChat();
     var cue=landmarkCue(to);
     var lead=toStart
-      ? ['Starting point is <b style="color:var(--accent2)">'+to.name+'</b>. I\'ll guide you there 🧭','Opening the map — follow the orange line. I\'ll ping you the second you arrive.','👀 When you\'re close: '+cue]
-      : ['On to <b style="color:var(--accent2)">'+to.name+'</b>! 🚶','Follow the line — I\'ll wake up when you\'re close.','👀 When you\'re close: '+cue];
+      ? [LT('Starting point is <b style="color:var(--accent2)">'+to.name+'</b>. I\'ll guide you there 🧭','출발 지점은 <b style="color:var(--accent2)">'+koData(to.name)+'</b>이야. 내가 안내할게 🧭'),LT('Opening the map — follow the orange line. I\'ll ping you the second you arrive.','지도를 열게 — 주황색 선을 따라가. 도착하면 바로 알려줄게.'),LT('👀 When you\'re close: ','👀 가까워지면: ')+cue]
+      : [LT('On to <b style="color:var(--accent2)">'+to.name+'</b>! 🚶','다음은 <b style="color:var(--accent2)">'+koData(to.name)+'</b>! 🚶'),LT('Follow the line — I\'ll wake up when you\'re close.','선을 따라가 — 가까워지면 내가 깨어날게.'),LT('👀 When you\'re close: ','👀 가까워지면: ')+cue];
     botSeq(lead,function(){
       var dist=haversine(from.lat,from.lng,to.lat,to.lng);
       var mins=Math.max(1,Math.round(dist/80));
-      $('gcp-destname').textContent=to.name;
+      $('gcp-destname').textContent=koData(to.name);
       $('gcp-destdist').textContent=Math.round(dist)+' m';
-      $('gcp-destmin').textContent=mins+' min';
+      $('gcp-destmin').textContent=mins+LT(' min','분');
       $('gcp-destdir').textContent=compassDir(from,to);
-      $('gcp-mb-nav').textContent=to.name+' · '+Math.round(dist)+'m';
+      $('gcp-mb-nav').textContent=koData(to.name)+' · '+Math.round(dist)+'m';
       // navigation aids: compass arrow (bearing), open-in-maps link, store for recenter
       GCP.curFrom=from;GCP.curTo=to;
       var brg=bearing(from,to);
       var ca=$('gcp-compass-arrow');if(ca)ca.style.transform='rotate('+brg+'deg)';
       var mb=$('gcp-mapsbtn');if(mb)mb.href='https://www.google.com/maps/dir/?api=1&destination='+to.lat+','+to.lng+'&travelmode=walking';
-      sys('🧭 Walking directions');
+      sys(LT('🧭 Walking directions','🧭 도보 길안내'));
       if(GCP.map){try{
         if(GCP.routeLine)GCP.map.removeLayer(GCP.routeLine);
         GCP.routeLine=L.polyline([[from.lat,from.lng],[to.lat,to.lng]],{color:'#E8742A',weight:4,dashArray:'8,8',opacity:.95}).addTo(GCP.map);
@@ -4510,9 +4512,9 @@ function creatorBack(){
         GCP.map.fitBounds(L.latLngBounds([[from.lat,from.lng],[to.lat,to.lng]]),{padding:[70,70]});
         animateWalk(from,to);
       }catch(e){}}
-      showMap();$('gcp-botstate').textContent='● Walking (Sora is idle)';
+      showMap();$('gcp-botstate').textContent=LT('● Walking (Sora is idle)','● 이동 중 (소라 대기)');
       var ab=$('gcp-arrived');
-      ab.innerHTML='🚩 '+(toStart?'I\'ve reached the start':'I\'ve arrived');
+      ab.innerHTML='🚩 '+(toStart?LT('I\'ve reached the start','출발 지점 도착'):LT('I\'ve arrived','도착했어'));
       ab.classList.remove('show');
       setTimeout(function(){ab.classList.add('show');},650);
       // ② real GPS-radius arrival (with manual button as fallback)
@@ -4532,7 +4534,7 @@ function creatorBack(){
   function startGeofence(to,onArrive){
     stopGeofence();
     if(!('geolocation' in navigator)){return;} // no GPS → rely on manual button
-    var bs=$('gcp-botstate');if(bs)bs.textContent='● Auto-detecting arrival (GPS)';
+    var bs=$('gcp-botstate');if(bs)bs.textContent=LT('● Auto-detecting arrival (GPS)','● 도착 자동 감지 중 (GPS)');
     try{
       GCP.geoWatch=navigator.geolocation.watchPosition(function(pos){
         var la=pos.coords.latitude,lo=pos.coords.longitude;
@@ -4554,22 +4556,22 @@ function creatorBack(){
   function landmarkCue(st){
     if(st.cue) return st.cue; // use authored cue if present
     var m=(st.mission||'').toLowerCase(), ic=st.icon||'';
-    if(m.indexOf('order')>-1||'🍜🍺🥘🍢🍱'.indexOf(ic)>-1) return 'Look for the old hand-painted menu sign by the entrance — that\'s the place.';
-    if(m.indexOf('frame')>-1||m.indexOf('photo')>-1||'📸🏘️🏯☕⛰️'.indexOf(ic)>-1) return 'Find the spot where the rooftops line up behind you — that\'s your frame.';
-    if('📚'.indexOf(ic)>-1) return 'Watch for the weathered wooden storefront with the year painted on it.';
-    if('🏛️🏯'.indexOf(ic)>-1) return 'Head for the carved stone gate — the plaque is right beside it.';
-    return 'Look for the small sign or plaque at the entrance — the clue is right there.';
+    if(m.indexOf('order')>-1||'🍜🍺🥘🍢🍱'.indexOf(ic)>-1) return LT('Look for the old hand-painted menu sign by the entrance — that\'s the place.','입구에 손으로 쓴 오래된 메뉴 간판을 찾아 — 거기가 그곳이야.');
+    if(m.indexOf('frame')>-1||m.indexOf('photo')>-1||'📸🏘️🏯☕⛰️'.indexOf(ic)>-1) return LT('Find the spot where the rooftops line up behind you — that\'s your frame.','지붕들이 뒤로 나란히 늘어서는 지점을 찾아 — 거기가 네 프레임이야.');
+    if('📚'.indexOf(ic)>-1) return LT('Watch for the weathered wooden storefront with the year painted on it.','연도가 칠해진 낡은 나무 가게 외벽을 살펴봐.');
+    if('🏛️🏯'.indexOf(ic)>-1) return LT('Head for the carved stone gate — the plaque is right beside it.','조각된 돌문으로 가 — 명판이 바로 옆에 있어.');
+    return LT('Look for the small sign or plaque at the entrance — the clue is right there.','입구의 작은 간판이나 명판을 찾아 — 단서가 바로 거기 있어.');
   }
 
   /* ───────── STEP 3: ARRIVAL TRIGGER → chatbot opens ───────── */
   function arriveTrigger(i){
     // brief on-map trigger flash, THEN chatbot auto-opens
     var st=GCP.steps[i];
-    $('gcp-botstate').textContent='● Arrival detected';
+    $('gcp-botstate').textContent=LT('● Arrival detected','● 도착 감지됨');
     // show trigger toast over the map first
     var toast=document.createElement('div');
     toast.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:9;background:var(--accent);color:#1a1205;font-weight:800;font-size:14px;padding:13px 20px;border-radius:16px;box-shadow:0 8px 30px rgba(255,157,77,.5);animation:gcpRise .35s ease;text-align:center';
-    toast.innerHTML='📡 GPS trigger fired<br><span style="font-size:11px;font-weight:600">You\'re within range of '+st.name+'</span>';
+    toast.innerHTML=LT('📡 GPS trigger fired','📡 GPS 트리거 발동')+'<br><span style="font-size:11px;font-weight:600">'+LT('You\'re within range of '+st.name,koData(st.name)+' 범위에 들어왔어')+'</span>';
     $('gcp-map').appendChild(toast);
     setTimeout(function(){
       if(toast.parentNode)toast.parentNode.removeChild(toast);
@@ -4581,17 +4583,17 @@ function creatorBack(){
   function enterStop(i){
     GCP.idx=i;var st=GCP.steps[i];
     showChat();$('gcp-thread').innerHTML='';clearAct();$('gcp-av').classList.add('live');
-    renderProg(i,'mid');$('gcp-botstate').textContent='● Guiding';
-    trigger('📡 Arrived · '+st.name+' — quest unlocked');
-    var tag=st.free?'FREE TASTER':'STOP '+(i+1);
-    hero(st.img||(GCP.prog&&GCP.prog.img)||'https://picsum.photos/id/1036/400/300',tag,st.name,(GCP.prog&&GCP.prog.name)||'On-site quest');
+    renderProg(i,'mid');$('gcp-botstate').textContent=LT('● Guiding','● 안내 중');
+    trigger(LT('📡 Arrived · '+st.name+' — quest unlocked','📡 도착 · '+koData(st.name)+' — 퀘스트 해제'));
+    var tag=st.free?LT('FREE TASTER','무료 체험'):LT('STOP ','스폿 ')+(i+1);
+    hero(st.img||(GCP.prog&&GCP.prog.img)||'https://picsum.photos/id/1036/400/300',tag,koData(st.name),(GCP.prog&&koData(GCP.prog.name))||LT('On-site quest','현장 퀘스트'));
     var intro=stopIntro(st,i);
-    var confirmCue='✅ Found it — '+landmarkCue(st).replace(/^Look for |^Find |^Head for |^Watch for |^When you.re close: /,'').replace(/^the /,'the ');
+    var confirmCue=LT('✅ Found it — ','✅ 찾았다 — ')+landmarkCue(st).replace(/^Look for |^Find |^Head for |^Watch for |^When you.re close: /,'');
     var lines=[confirmCue].concat(intro.lines);
     botSeq(lines,function(){
       goal(intro.goalText);
-      rwPrev(intro.rwEmoji,'Reward · '+intro.rwTitle,intro.rwSub);
-      $('gcp-botstate').textContent='● Mission';clearAct();
+      rwPrev(intro.rwEmoji,LT('Reward · ','보상 · ')+intro.rwTitle,intro.rwSub);
+      $('gcp-botstate').textContent=LT('● Mission','● 미션');clearAct();
       intro.build(st);
     });
   }
@@ -4599,32 +4601,32 @@ function creatorBack(){
   function stopIntro(st,i){
     var m=(st.mission||'').toLowerCase();
     if(m.indexOf('order')>-1||m.indexOf('menu')>-1||m.indexOf('broth')>-1||m.indexOf('nogari')>-1||(st.icon&&'🍜🍺🥘🍢🍱'.indexOf(st.icon)>-1)){
-      return {lines:['Made it 😋 this place is the real deal.','Can\'t read the menu? Just tap below — I\'ll speak for you 👇'],
-        goalText:'Order like a local — one tap',rwEmoji:'🍜',rwTitle:'Local dish + 10% partner discount',rwSub:'Real food, real coupon',
+      return {lines:[LT('Made it 😋 this place is the real deal.','도착 😋 여긴 진짜 찐이야.'),LT('Can\'t read the menu? Just tap below — I\'ll speak for you 👇','메뉴를 못 읽겠어? 아래를 눌러 — 내가 대신 말해줄게 👇')],
+        goalText:LT('Order like a local — one tap','현지인처럼 주문하기 — 한 번 탭'),rwEmoji:'🍜',rwTitle:LT('Local dish + 10% partner discount','현지 음식 + 제휴 10% 할인'),rwSub:LT('Real food, real coupon','진짜 음식, 진짜 쿠폰'),
         build:function(st){
           var box=document.createElement('div');box.className='gcp-callout';box.innerHTML='<p class="ko">"제일 잘하는 걸로 주세요!"</p><p class="en">"Your best dish, please!" 🔊</p>';$('gcp-act').appendChild(box);
-          btn('🎙️ Order to the staff','pri',function(){gcpSpeak('제일 잘하는 걸로 주세요!');me('🔊 (ordered)');setPts(GCP.points+(st.pts||100));botSeq(['The owner grins 😄 it\'s on the way!'],function(){doneStop(st,i,'🍜','Order success!','Local stamp + 10% makgeolli code','🎟️ Saved to wallet');});});
-          btn('Too shy? Skip →','skip',function(){me('(skipped)');setPts(GCP.points+20);doneStop(st,i,'🍜','Marked done','Stamp saved','🎟️ Saved');});
+          btn(LT('🎙️ Order to the staff','🎙️ 직원에게 주문하기'),'pri',function(){gcpSpeak('제일 잘하는 걸로 주세요!');me(LT('🔊 (ordered)','🔊 (주문함)'));setPts(GCP.points+(st.pts||100));botSeq([LT('The owner grins 😄 it\'s on the way!','사장님이 활짝 웃으셔 😄 곧 나온대!')],function(){doneStop(st,i,'🍜',LT('Order success!','주문 성공!'),LT('Local stamp + 10% makgeolli code','현지 스탬프 + 막걸리 10% 코드'),LT('🎟️ Saved to wallet','🎟️ 지갑에 저장됨'));});});
+          btn(LT('Too shy? Skip →','부끄러우면 건너뛰기 →'),'skip',function(){me(LT('(skipped)','(건너뜀)'));setPts(GCP.points+20);doneStop(st,i,'🍜',LT('Marked done','완료 처리'),LT('Stamp saved','스탬프 저장됨'),LT('🎟️ Saved','🎟️ 저장됨'));});
         }};
     }
     if(m.indexOf('frame')>-1||m.indexOf('photo')>-1||m.indexOf('shot')>-1||m.indexOf('recreate')>-1||(st.icon&&'📸🏘️🏯☕⛰️'.indexOf(st.icon)>-1)){
-      return {lines:['You\'re here! 😏','Strike the pose like the main character.'],
-        goalText:'Nail the drama-frame shot',rwEmoji:'📸',rwTitle:'Money shot + share badge',rwSub:'A photo you\'ll actually brag about',
+      return {lines:[LT('You\'re here! 😏','도착! 😏'),LT('Strike the pose like the main character.','주인공처럼 포즈를 취해봐.')],
+        goalText:LT('Nail the drama-frame shot','드라마 같은 인생샷 찍기'),rwEmoji:'📸',rwTitle:LT('Money shot + share badge','인생샷 + 공유 배지'),rwSub:LT('A photo you\'ll actually brag about','진짜 자랑하고 싶어질 사진'),
         build:function(st){
           var grid=document.createElement('div');grid.className='gcp-opts';$('gcp-act').appendChild(grid);
-          var picks=[['🧍',0],['🙆',1],['🧍‍♂️',0],['🚶',0]];var hp=hint('Tap the pose that matches the guide');
+          var picks=[['🧍',0],['🙆',1],['🧍‍♂️',0],['🚶',0]];var hp=hint(LT('Tap the pose that matches the guide','가이드와 맞는 포즈를 탭하세요'));
           picks.forEach(function(p){var b=document.createElement('button');b.className='gcp-pick';b.textContent=p[0];b.dataset.ok=p[1];grid.appendChild(b);});
-          grid.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;grid.querySelectorAll('button').forEach(function(x,k){x.disabled=true;if(picks[k][1]!==1)x.classList.add('no');});var ok=b.dataset.ok==='1';b.classList.remove('no');b.classList.add('ok');me('📸 *click*');setPts(GCP.points+(ok?(st.pts||100):60));botSeq([ok?'Whoa… straight out of the show ✨':'Nice, got a keeper! ✨'],function(){doneStop(st,i,'📸','Stop cleared!','Scene photo + #PlaySpot badge','📷 Photo saved');});});
+          grid.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;grid.querySelectorAll('button').forEach(function(x,k){x.disabled=true;if(picks[k][1]!==1)x.classList.add('no');});var ok=b.dataset.ok==='1';b.classList.remove('no');b.classList.add('ok');me('📸 *click*');setPts(GCP.points+(ok?(st.pts||100):60));botSeq([ok?LT('Whoa… straight out of the show ✨','와… 완전 드라마 한 장면 ✨'):LT('Nice, got a keeper! ✨','좋아, 건졌어! ✨')],function(){doneStop(st,i,'📸',LT('Stop cleared!','스폿 클리어!'),LT('Scene photo + #PlaySpot badge','명장면 사진 + #PlaySpot 배지'),LT('📷 Photo saved','📷 사진 저장됨'));});});
         }};
     }
-    return {lines:['Look closely 👀','The answer is on a sign right here — find the 4 digits.'],
-      goalText:(st.mission||'Find the on-site clue'),rwEmoji:'🔑',rwTitle:'Unlock the next clue',rwSub:'Only solvable on-site',
+    return {lines:[LT('Look closely 👀','잘 살펴봐 👀'),LT('The answer is on a sign right here — find the 4 digits.','답은 바로 여기 간판에 있어 — 4자리 숫자를 찾아.')],
+      goalText:koData(st.mission||LT('Find the on-site clue','현장 단서 찾기')),rwEmoji:'🔑',rwTitle:LT('Unlock the next clue','다음 단서 해제'),rwSub:LT('Only solvable on-site','현장에서만 풀 수 있어'),
       build:function(st){
         var w=document.createElement('div');w.className='gcp-digits';w.innerHTML='<input class="gcp-digit cc" inputmode="numeric" maxlength="1"><input class="gcp-digit cc" inputmode="numeric" maxlength="1"><input class="gcp-digit cc" inputmode="numeric" maxlength="1"><input class="gcp-digit cc" inputmode="numeric" maxlength="1">';$('gcp-act').appendChild(w);
-        var h=hint('Demo answer: 1951');var ds=w.querySelectorAll('.cc');
+        var h=hint(LT('Demo answer: 1951','데모 정답: 1951'));var ds=w.querySelectorAll('.cc');
         ds.forEach(function(inp,k){inp.addEventListener('input',function(){inp.value=inp.value.replace(/[^0-9]/g,'');if(inp.value&&k<ds.length-1)ds[k+1].focus();});});
-        btn('🔑 Unlock','grn',function(){var g=Array.prototype.map.call(ds,function(d){return d.value;}).join('');if(g==='1951'){setPts(GCP.points+(st.pts||100));me('1-9-5-1 🔑');botSeq(['Click… unlocked ✅ sharp eye!'],function(){doneStop(st,i,'🔑','Clue solved!','Next stop unlocked + clue fragment','🧩 Fragment saved');});}else{h.textContent='Not it! Check the sign again 👀';h.style.color='var(--red)';}});
-        btn('Can\'t find it (reveal) →','skip',function(){ds.forEach(function(inp,k){inp.value='1951'[k];});h.textContent='Filled in — now unlock!';h.style.color='var(--green)';});
+        btn(LT('🔑 Unlock','🔑 잠금 해제'),'grn',function(){var g=Array.prototype.map.call(ds,function(d){return d.value;}).join('');if(g==='1951'){setPts(GCP.points+(st.pts||100));me('1-9-5-1 🔑');botSeq([LT('Click… unlocked ✅ sharp eye!','찰칵… 해제 ✅ 눈썰미 좋은데!')],function(){doneStop(st,i,'🔑',LT('Clue solved!','단서 해결!'),LT('Next stop unlocked + clue fragment','다음 스폿 해제 + 단서 조각'),LT('🧩 Fragment saved','🧩 조각 저장됨'));});}else{h.textContent=LT('Not it! Check the sign again 👀','아니야! 간판을 다시 봐 👀');h.style.color='var(--red)';}});
+        btn(LT('Can\'t find it (reveal) →','못 찾겠어 (정답 보기) →'),'skip',function(){ds.forEach(function(inp,k){inp.value='1951'[k];});h.textContent=LT('Filled in — now unlock!','입력됨 — 이제 해제!');h.style.color='var(--green)';});
       }};
   }
 
@@ -4632,26 +4634,26 @@ function creatorBack(){
   function doneStop(st,i,emoji,title,desc,got){
     renderProg(i,'done');clearAct();
     var last=(i>=GCP.steps.length-1);
-    reward(emoji,'STOP '+(i+1)+' — '+title,desc,got,function(){
+    reward(emoji,LT('STOP ','스폿 ')+(i+1)+' — '+title,desc,got,function(){
       if(last){finale();return;}
       // anti-churn hook: tease the NEXT stop before walking
       var nx=GCP.steps[i+1];
-      showChat();$('gcp-botstate').textContent='● Guiding';
+      showChat();$('gcp-botstate').textContent=LT('● Guiding','● 안내 중');
       var teaser=nextTeaser(nx);
-      botSeq(['That\'s '+(i+1)+' down, '+(GCP.steps.length-i-1)+' to go — you\'re crushing it 🙌'],function(){
+      botSeq([LT('That\'s '+(i+1)+' down, '+(GCP.steps.length-i-1)+' to go — you\'re crushing it 🙌',(i+1)+'개 완료, '+(GCP.steps.length-i-1)+'개 남았어 — 아주 잘하고 있어 🙌')],function(){
         hookCard(nx.name,teaser.emoji,teaser.text);
-        botSeq(['Don\'t stop now — this next one\'s a favorite 😉'],function(){
+        botSeq([LT('Don\'t stop now — this next one\'s a favorite 😉','여기서 멈추지 마 — 다음 곳이 진짜 좋아 😉')],function(){
           clearAct();
-          btn('🚶 Head to '+nx.name,'pri',function(){me('On my way!');travelTo(i+1,false);});
+          btn(LT('🚶 Head to '+nx.name,'🚶 '+koData(nx.name)+'(으)로 가기'),'pri',function(){me(LT('On my way!','가는 중!'));travelTo(i+1,false);});
         });
       });
     });
   }
   function nextTeaser(st){
     var m=(st.mission||'').toLowerCase();
-    if(m.indexOf('order')>-1||(st.icon&&'🍜🍺🥘🍢🍱'.indexOf(st.icon)>-1))return{emoji:'🍜',text:'A 50-year-old spot where I\'ll order the local-only dish for you.'};
-    if(m.indexOf('frame')>-1||m.indexOf('photo')>-1||(st.icon&&'📸🏘️🏯☕⛰️'.indexOf(st.icon)>-1))return{emoji:'📸',text:'The exact frame for a photo most tourists walk right past.'};
-    return{emoji:'🔑',text:'A hidden clue only locals know how to crack.'};
+    if(m.indexOf('order')>-1||(st.icon&&'🍜🍺🥘🍢🍱'.indexOf(st.icon)>-1))return{emoji:'🍜',text:LT('A 50-year-old spot where I\'ll order the local-only dish for you.','내가 현지인만 아는 메뉴를 대신 주문해줄 50년 노포.')};
+    if(m.indexOf('frame')>-1||m.indexOf('photo')>-1||(st.icon&&'📸🏘️🏯☕⛰️'.indexOf(st.icon)>-1))return{emoji:'📸',text:LT('The exact frame for a photo most tourists walk right past.','대부분의 관광객이 그냥 지나치는 바로 그 포토 프레임.')};
+    return{emoji:'🔑',text:LT('A hidden clue only locals know how to crack.','현지인만 푸는 법을 아는 숨은 단서.')};
   }
 
   function haversine(la1,lo1,la2,lo2){var R=6371000,p=Math.PI/180;var dla=(la2-la1)*p,dlo=(lo2-lo1)*p;var a=Math.sin(dla/2)*Math.sin(dla/2)+Math.cos(la1*p)*Math.cos(la2*p)*Math.sin(dlo/2)*Math.sin(dlo/2);return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
@@ -4661,14 +4663,14 @@ function creatorBack(){
 
   /* ───────── STEP 7: FINAL REWARD ───────── */
   function finale(){
-    showChat();renderProg(GCP.steps.length-1,'done');clearAct();$('gcp-botstate').textContent='● Course complete!';
-    sys('🎉 Course complete!');
-    botSeq(['You did it — every single stop cleared 🏆','Here\'s your reward 👇'],function(){
+    showChat();renderProg(GCP.steps.length-1,'done');clearAct();$('gcp-botstate').textContent=LT('● Course complete!','● 코스 완주!');
+    sys(LT('🎉 Course complete!','🎉 코스 완주!'));
+    botSeq([LT('You did it — every single stop cleared 🏆','해냈어 — 모든 스폿 클리어 🏆'),LT('Here\'s your reward 👇','보상은 여기 👇')],function(){
       var d=document.createElement('div');d.className='gcp-reward';d.style.border='1px solid var(--gold)';
-      d.innerHTML='<div class="tp" style="background:linear-gradient(135deg,var(--gold-dim),rgba(255,210,74,.04));color:var(--gold)">🏆</div><div class="bd"><h4 style="color:var(--gold)">'+((GCP.prog&&GCP.prog.name)||'Course')+' — cleared!</h4><p>'+((GCP.prog&&GCP.prog.reward)||'All stops complete')+'</p><span class="got" style="color:var(--gold);background:var(--gold-dim)">Total ⭐ '+GCP.points+'</span></div>';
+      d.innerHTML='<div class="tp" style="background:linear-gradient(135deg,var(--gold-dim),rgba(255,210,74,.04));color:var(--gold)">🏆</div><div class="bd"><h4 style="color:var(--gold)">'+((GCP.prog&&koData(GCP.prog.name))||LT('Course','코스'))+LT(' — cleared!',' — 완주!')+'</h4><p>'+((GCP.prog&&koData(GCP.prog.reward))||LT('All stops complete','모든 스폿 완료'))+'</p><span class="got" style="color:var(--gold);background:var(--gold-dim)">'+LT('Total ⭐ ','총 ⭐ ')+GCP.points+'</span></div>';
       $('gcp-thread').appendChild(d);down();clearAct();
-      var s=btn('📲 Share & invite friends','gold',function(){me('Shared! 📲');s.disabled=true;botSeq(['Thanks! Bring a friend and you both get a bonus 🎁']);});
-      btn('✓ Finish','ghost',function(){closeGcp();});
+      var s=btn(LT('📲 Share & invite friends','📲 공유하고 친구 초대'),'gold',function(){me(LT('Shared! 📲','공유했어! 📲'));s.disabled=true;botSeq([LT('Thanks! Bring a friend and you both get a bonus 🎁','고마워! 친구를 데려오면 둘 다 보너스를 받아 🎁')]);});
+      btn(LT('✓ Finish','✓ 끝내기'),'ghost',function(){closeGcp();});
     });
   }
 
